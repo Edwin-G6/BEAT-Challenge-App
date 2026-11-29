@@ -279,10 +279,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 @media (prefers-color-scheme:dark){.snw{--sf:#fff;--sb:#fff}}
 .snw .sf{position:absolute;top:-12px;border-radius:50%;background:var(--sf);opacity:.85;animation:snf var(--d) linear var(--l) infinite;will-change:transform}
 @keyframes snf{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--x),95px,0)}100%{transform:translate3d(0,190px,0)}}
-.snw .sm{position:absolute;right:12px;bottom:4px;width:74px;height:auto;transform-origin:50% 100%;animation:smw 4.5s ease-in-out infinite}
-@keyframes smw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .snw .sd{position:absolute;left:-6px;right:-6px;bottom:-14px;height:26px;border-radius:50%;background:var(--sb);opacity:.55}
-@media (prefers-reduced-motion:reduce){.snw .sf,.snw .sm{animation:none}.snw .sf{top:calc(var(--l) * -1 * 9px + 12px);transform:none}}
+@media (prefers-reduced-motion:reduce){.snw .sf{animation:none}.snw .sf{top:calc(var(--l) * -1 * 9px + 12px);transform:none}}
 .tb h1 em{font-style:inherit;color:var(--dt)}
 .tb.hoft{display:flex;align-items:center;gap:16px}
 .tb.hoft .ki{margin:0;flex:none}
@@ -587,7 +585,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 <div class="feed">
   <section class="card tb"><h1>BED <em>BEATS Feed <svg class="hb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="hb0" d="M22 12h-4l-3 9L9 3l-3 9H2" pathLength="100"/><path class="hb1" d="M22 12h-4l-3 9L9 3l-3 9H2" pathLength="100"/></svg></em></h1><div class="fsub fleg">Legenda <span class="flg"><i class="lg1"></i>0-49 km</span><span class="flg"><i class="lg2"></i>50-99 km</span><span class="flg"><i class="lg3"></i>Century Crack</span><svg class="fsep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="flg"><i class="lg1"></i>0-499 hm</span><span class="flg"><i class="lg2"></i>500-999 hm</span><span class="flg"><i class="lg4"></i>Vertical Viking</span></div></section>
   <script>(function(){var h=document.querySelector(".feed .tb");if(!h)return;var st=location.pathname.indexOf("staging-")>-1,dec=new Date().getMonth()===11;if(!st&&!dec)return;h.classList.add("xmas");var w=document.createElement("div");w.className="snw";w.setAttribute("aria-hidden","true");var f="";for(var i=0;i<26;i++){var z=2+Math.random()*3.2;f+='<i class="sf" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--d:'+(6+Math.random()*6).toFixed(1)+'s;--l:-'+(Math.random()*10).toFixed(1)+'s;--x:'+(Math.random()*40-20).toFixed(0)+'px"></i>'}
-w.innerHTML=f+'<div class="sd"></div><svg class="sm" viewBox="0 0 80 112" fill="none"><g stroke="var(--sb)" stroke-width="1.6"><circle cx="40" cy="82" r="26" fill="#fff"/><circle cx="40" cy="47" r="19" fill="#fff"/><circle cx="40" cy="27" r="13" fill="#fff"/></g><path d="M14 56 L1 46 M12 53 L3 55 M66 56 L79 46 M68 53 L77 55" stroke="#7a5a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M27 16h26l-3 -16h-20z" fill="#2a7a74"/><rect x="23" y="14" width="34" height="5" rx="2.5" fill="#E5392D"/><circle cx="34" cy="26" r="1.8" fill="#1b2a2d"/><circle cx="46" cy="26" r="1.8" fill="#1b2a2d"/><path d="M40 29 L52 32 L40 33z" fill="#F2B84B"/><path d="M28 27q12 6 24 0" stroke="#1b2a2d" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".0"/><path d="M26 38q14 8 28 0l1 7q-15 8 -30 0z" fill="#E5392D"/><path d="M47 43l6 18l-7 1z" fill="#E5392D"/><circle cx="40" cy="58" r="2" fill="#1b2a2d"/><circle cx="40" cy="70" r="2" fill="#1b2a2d"/><circle cx="40" cy="82" r="2" fill="#1b2a2d"/></svg>';h.appendChild(w)})();</script>
+w.innerHTML=f+'<div class="sd"></div>';h.appendChild(w)})();</script>
   <div id="feedl"></div>
   <button class="fm" id="feedmore" hidden>Toon eerdere BEATS</button>
 </div>
