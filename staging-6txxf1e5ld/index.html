@@ -433,9 +433,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .feed .fcg .g7l{display:grid;grid-template-columns:repeat(7,1fr);margin-top:4px}
 .feed .fcg .g7l span{text-align:center;font:600 11px/1 "JetBrains Mono",monospace;color:var(--mute)}.feed .fcg .g7l span.td{color:var(--dt);font-weight:800}
 .feed .fcg .fmb{margin-top:10px}.feed .fcg .fmh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font:700 10px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.feed .fcg .fmt{position:relative;height:26px;border-radius:999px;overflow:hidden;background:var(--hl);border:1px solid #2a7a74}.feed .fcg .fmf{position:absolute;z-index:1;inset:0 auto 0 0;overflow:hidden;background:#2a7a74;border-radius:999px;animation:fmg .8s ease-out}
+.feed .fcg .fmt{position:relative;height:26px;border-radius:999px;overflow:hidden;background:var(--hl);border:1px solid #2a7a74}.feed .fcg .fmf{position:absolute;z-index:1;inset:0 auto 0 0;overflow:hidden;background:#2a7a74;border-radius:999px}
 .feed .fcg .fmx{position:relative;z-index:0;height:100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;color:var(--ink);font:700 12px/1 Outfit,system-ui,sans-serif;white-space:nowrap}.feed .fcg .fmx b{font:800 12px/1 "JetBrains Mono",monospace}.feed .fcg .fmt.ok .fmx{font-weight:900}.feed .fcg .fmx.fmi{position:absolute;left:0;top:0;color:#fff}
-@keyframes fmg{from{width:0}}@media (prefers-reduced-motion:reduce){.feed .fcg .fmf{animation:none}}
 .feed .fcg .g7s{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font:600 11.5px/1.2 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
 .feed .fcg .g7s b{font-weight:800;font-size:13.5px;color:var(--ink)}.feed .fcg .g7s span:first-child b{color:var(--dt)}
 .feed .plw{margin:0 0 6px;padding:14px 16px 12px;border:2px solid var(--dt);border-radius:16px;background:var(--card);max-width:520px}
@@ -775,7 +774,7 @@ function renderBed(){
   $("clubcap").textContent=`${club.length} ${club.length===1?"renner":"renners"} met een huidige streak van meer dan 100 dagen, t/m ${dl(sel)}`+(w?` · ${w} nog zonder rit van vandaag`:"");
   const q=$("q").value.trim().toLowerCase();if(q)L=L.filter(o=>o.name.toLowerCase().includes(q));
   $("bedcap").textContent=`Streak t/m ${dl(sel)}`;
-  const tb={max:["max","mk"],mk:["mk","max"],cur:["cur","ck"],ck:["ck","cur"]}[bsK];
+  const tb={max:["max","mk"],mk:["mk","max"],cur:["cur","max"],ck:["ck","cur"]}[bsK];
   L.sort((a,b)=>tb?bsD*((a[tb[0]]-b[tb[0]])||(a[tb[1]]-b[tb[1]]))||a.name.localeCompare(b.name):bsD*a.name.localeCompare(b.name));
   const ar=k=>k===bsK?(bsD<0?" ↓":" ↑"):"",on=k=>k===bsK?"on":"";
   $("bhead").innerHTML=`<tr><th>#</th><th data-b="name" class="${on("name")}">Naam${ar("name")}</th><th data-b="cur" class="${on("cur")}">Huidige streak${ar("cur")}</th><th data-b="ck" class="${on("ck")}">KM huidige streak${ar("ck")}</th><th data-b="max" class="${on("max")}">Max streak${ar("max")}</th><th data-b="mk" class="${on("mk")}">KM max streak${ar("mk")}</th></tr>`;
