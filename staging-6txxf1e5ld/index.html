@@ -300,6 +300,14 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .hofl .lk b small{font-size:15px;font-weight:700;margin-left:4px}
 .hofl .ld{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--sl)}
 .hofl .lm{color:var(--mute);font-weight:600}
+.hofl .fbib{flex:0 0 auto;width:64px;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}.hofl .fbib .tp{height:19px;display:grid;place-items:center;background:linear-gradient(120deg,#1fa9a3,#5fd8d0 60%,#2bb6ae)}.hofl .fbib img{width:46px;height:auto;display:block}.hofl .fbib b{display:block;text-align:center;color:#0b0b0b;font:900 22px/32px "Inter",system-ui,sans-serif;letter-spacing:-.03em}
+/* Gele trui (langste dag) en bolletjestrui (meeste hoogtemeters op een dag) */
+.feed .fbib.yl .tp,.hofl .fbib.yl .tp{background:#FFD60A}.feed .fbib.yl .tp img,.hofl .fbib.yl .tp img{filter:brightness(0)}
+.feed .fbib.pk,.hofl .fbib.pk{background:#fff}.feed .fbib.pk .tp,.hofl .fbib.pk .tp{background:#fff}.feed .fbib.pk .tp img,.hofl .fbib.pk .tp img{filter:url(#bedRed)}
+.feed .fbib.pk b,.hofl .fbib.pk b{background:radial-gradient(circle at 25% 25%,#D61A24 0 5px,transparent 5.6px) 0 0/28px 28px,radial-gradient(circle at 75% 75%,#D61A24 0 5px,transparent 5.6px) 0 0/28px 28px;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff}
+.hofl .lnw{display:flex;align-items:center;gap:12px;margin-top:2px}.hofl .lnw .fbib{margin:0}
+.hofl .lnm .lnw{min-width:0;max-width:100%}.hofl .lnm .lnw .fbib{flex:none}.hofl .lnm .lnw .ln{line-height:1.1;font-size:26px;min-width:0;overflow-wrap:anywhere}
+
 @media (max-width:700px){.hofl{gap:14px}.hofl .lnm{order:3;flex:none;width:100%;align-items:flex-start;text-align:left;padding:0}.hofl .lnm .ln{font-size:30px}.hofl .lk{order:4;text-align:left;width:100%}.hofl h2{font-size:22px}}
 #mwt,#cpt{min-width:0;table-layout:fixed}#mwt thead th:first-child,#cpt thead th:first-child,#mwt tbody td:first-child,#cpt tbody td:first-child{display:table-cell}#mwt th,#cpt th{font-size:11px;white-space:normal}#mwt .hth,#cpt .hth{display:inline-flex;align-items:center;gap:5px}#mwt th,#cpt th{cursor:default;text-align:left}#mwt td,#cpt td{text-align:left;font-size:15px;font-weight:600;padding:10px 12px;vertical-align:top}
 #mwt td:first-child,#cpt td:first-child{font-weight:800;color:var(--sl);width:140px;text-transform:capitalize}#mwt .mws,#cpt .mws{display:block;font-weight:600;text-transform:none;font-size:12px}
@@ -499,6 +507,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 </script>
 </head>
 <body data-view="feed">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bedRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .84  0 0 0 0 .10  0 0 0 0 .14  0 0 0 1 0"/></filter></svg>
 <script>if(window.IS_STAGING){var b=document.createElement("div");b.className="stg";b.textContent="STAGING – testomgeving";document.body.appendChild(b);document.addEventListener("DOMContentLoaded",function(){var bl=document.querySelector(".beta");if(bl)bl.textContent+=" · STAGING · SUPABASE"})}</script>
 <div id="gate"><div class="gc"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><img class="lad" src="bot/ongeduld.webp" width="335" height="421" alt="De BED ploegleider kijkt op zijn horloge" id="ladimg"><script>if(window.AV==="v"){var li=document.getElementById("ladimg");li.src="bot/v/ongeduld.webp";li.width=386;li.height=401}</script><p>Even laden…</p></div></div>
 <div class="app">
@@ -539,6 +548,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
   <div class="botrow botv" id="botrow" hidden></div>
   <div class="tiles" id="tiles"></div>
   <section class="card hofl" id="hofl"></section>
+  <section class="card hofl" id="hofh"></section>
   <div class="sub sec" id="podcap"></div>
   <div class="pods" id="podium"></div>
   <section class="card">
@@ -945,7 +955,7 @@ document.addEventListener("click",async e=>{
   catch(err){POLLS.ja=old.ja;POLLS.nee=old.nee;POLLS.mine=old.mine;renderPoll();try{console.warn("Stemmen mislukt:",err&&(err.message||err))}catch(_){}}
 });
 function renderFeed(){
-  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
+  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),EE=eff(),cmo=today().slice(0,7),jy=bestDay(EE,cmo,6),jp=bestDay(EE,cmo,7),JT=r=>r[0].slice(0,7)!==cmo?"":jy&&jy.name===r[1]?" yl":jp&&jp.name===r[1]?" pk":"",fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   el.innerHTML=sh.length?sh.map(o=>{
@@ -966,7 +976,7 @@ function renderFeed(){
     const lb=`<div class="g7l">${ds.map((d,i)=>`<span class="${i===6?"td":""}">${wl(d)}</span>`).join("")}</div>`,G=G7M==="hm"?"hm":"km",gb=(m,t)=>`<button type="button" class="g7b${G===m?" on":""}" data-m="${m}" aria-pressed="${G===m}"><i></i>${t}</button>`;
     const cg=`<div class="fcg" data-m="${G}"><div class="g7h"><small class="g7t" data-w="Laatste 7 dagen">Laatste 7 dagen</small><div class="g7sw" role="group" aria-label="Grafiek tonen in">${gb("km","KM")}${gb("hm","HM")}</div></div><div class="g7v g7vk" role="img" aria-label="Kilometers van de laatste 7 dagen: ${fn(wk)} km in totaal, gemiddeld ${fn(av)} km per dag, op ${act} van de 7 dagen gereden">${g7(vs,25,"km",v=>v>=100?"k3":v>=50?"k2":"k1","Doel: 25 km per dag")}${lb}<div class="g7s"><span><b>${nl(Math.round(av))}</b> km/dag</span><span><b>${act}/7</b> actief</span><span><b>${nl(Math.round(wk))}</b> totaal</span></div></div><div class="g7v g7vh" role="img" aria-label="Hoogtemeters van de laatste 7 dagen: ${fn(wkh)} hm in totaal, gemiddeld ${fn(avh)} hm per dag, op ${acth} van de 7 dagen geklommen">${g7(vh,1000,"hm",v=>v>=1000?"k4":v>=500?"k2":"k1","",false)}${lb}<div class="g7s"><span><b>${nl(Math.round(avh))}</b> hm/dag</span><span><b>${acth}/7</b> met hm</span><span><b>${nl(Math.round(wkh))}</b> totaal</span></div></div>${fmb}</div>`;
     const fk0=r[1]+"|"+r[0],fm1=FIN.get(fk0)&&lastT.get(fk0)===r[10]?FIN.get(fk0):"";
-    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch"><div class="fbib${r[8]||(window.__members&&window.__members.has(r[1]))?"":" nm"}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${(rugnr(r[1])||"").length>4?15:(rugnr(r[1])||"").length>3?18:22}px">${esc(rugnr(r[1])||r[1].charAt(0))}</b></div><div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>';
+    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch"><div class="fbib${r[8]||(window.__members&&window.__members.has(r[1]))?"":" nm"}${JT(r)}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${(rugnr(r[1])||"").length>4?15:(rugnr(r[1])||"").length>3?18:22}px">${esc(rugnr(r[1])||r[1].charAt(0))}</b></div><div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>';
   $("feedmore").hidden=F.items.length<=feedN;
 }
 let syncOn=false;
@@ -1023,11 +1033,14 @@ function render(){
   chart();renderBed();renderHof();renderLangste(sel.slice(0,7));renderFeed();
   const i=days.indexOf(sel);$("prev").disabled=i<=0;$("next").disabled=i>=days.length-1;
 }
+const bibJ=(n,c)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
+/* Beste dag van een maand: k=6 kilometers, k=7 hoogtemeters. Bij gelijke stand wint wie het eerst was. */
+function bestDay(list,ym,k){const m=new Map(),t=today();for(const r of list){if(r[0].slice(0,7)!==ym||r[0]>t)continue;const key=r[1]+"|"+r[0];m.set(key,(m.get(key)||0)+(+r[k]||0))}
+  let b=null;for(const [key,v] of m){const i=key.lastIndexOf("|"),d=key.slice(i+1);if(Math.round(v)>0&&(!b||v>b.v||(v===b.v&&d<b.d)))b={name:key.slice(0,i),d,v}}return b}
 function renderLangste(ym){
-  const t=today(),y=+ym.slice(0,4),m=+ym.slice(5,7),n=new Date(y,m,0).getDate(),bd=byDate(rows);
-  let lg=null;for(let d=1;d<=n;d++){const key=`${ym}-${String(d).padStart(2,"0")}`;if(key>t)break;for(const o of agg(bd.get(key)||[]).values())if(Math.round(o.tot)>0&&(!lg||o.tot>lg.o.tot))lg={o,key}}
-  $("hofl").innerHTML=`<div class="ki">${ic("gauge",28)}</div><div class="lt"><div class="sub">Dagrecord · ${new Date(ym+"-01T12:00:00").toLocaleDateString("nl-NL",{month:"long",year:"numeric"})}</div><h2>De langste dag</h2></div>`+(lg?`<div class="lnm"><span class="ln">${esc(lg.o.name)}</span><span class="ld">${dl(lg.key)}</span></div><div class="lk"><b>${f0(lg.o.tot)}<small>KM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen ritten deze maand</span></div>`);
-}
+  const mn=new Date(ym+"-01T12:00:00").toLocaleDateString("nl-NL",{month:"long",year:"numeric"}),lg=bestDay(rows,ym,6),hb=bestDay(rows,ym,7);
+  $("hofl").innerHTML=`<div class="ki">${ic("gauge",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De langste dag</h2></div>`+(lg?`<div class="lnm"><span class="lnw">${bibJ(lg.name,"yl")}<span class="ln">${esc(lg.name)}</span></span><span class="ld">${dl(lg.d)}</span></div><div class="lk"><b>${f0(lg.v)}<small>KM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen ritten deze maand</span></div>`);
+  const el=$("hofh");if(el)el.innerHTML=`<div class="ki">${ic("mountain",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De hoogste berg</h2></div>`+(hb?`<div class="lnm"><span class="lnw">${bibJ(hb.name,"pk")}<span class="ln">${esc(hb.name)}</span></span><span class="ld">${dl(hb.d)}</span></div><div class="lk"><b>${f0(hb.v)}<small>HM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen hoogtemeters deze maand</span></div>`)}
 let hofM="";
 function renderHof(){
   const tb=$("hofb");if(!tb)return;
