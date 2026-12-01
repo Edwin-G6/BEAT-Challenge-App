@@ -509,6 +509,9 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 #bibpop .fbib{box-sizing:border-box;width:64px;height:51px;flex:0 0 auto;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 
 .bt{transition:opacity .25s}.bt.bt0{opacity:0}@media (prefers-reduced-motion:reduce){.bt{transition:none}}
+
+/* Laadscherm: pas na 0,8 s zichtbaar, zodat het bij snel laden niet even oplicht */
+.gc.ld{opacity:0;animation:gcld .3s .8s forwards}@keyframes gcld{to{opacity:1}}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
@@ -532,7 +535,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 <body data-view="feed">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bedRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .84  0 0 0 0 .10  0 0 0 0 .14  0 0 0 1 0"/></filter></svg>
 <script>if(window.IS_STAGING){var b=document.createElement("div");b.className="stg";b.textContent="STAGING – testomgeving";document.body.appendChild(b);document.addEventListener("DOMContentLoaded",function(){var bl=document.querySelector(".beta");if(bl)bl.textContent+=" · STAGING · SUPABASE"})}</script>
-<div id="gate"><div class="gc"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><img class="lad" src="bot/ongeduld.webp" width="335" height="421" alt="De BED ploegleider kijkt op het horloge" id="ladimg"><script>if(window.AV==="v"){var li=document.getElementById("ladimg");li.src="bot/v/ongeduld.webp";li.width=386;li.height=401}</script><p>Even laden…</p></div></div>
+<div id="gate"><div class="gc ld"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><img class="lad" src="bot/ongeduld.webp" width="335" height="421" alt="De BED ploegleider kijkt op het horloge" id="ladimg"><script>if(window.AV==="v"){var li=document.getElementById("ladimg");li.src="bot/v/ongeduld.webp";li.width=386;li.height=401}</script><p>Even laden…</p></div></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><div class="bl">B</div><div><div class="bt">BEAT<br>Every Day</div><div class="beta">BETA versie 2.07</div></div></div>
