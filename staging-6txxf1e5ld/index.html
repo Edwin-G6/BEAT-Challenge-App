@@ -643,7 +643,8 @@ w.innerHTML=f+'<div class="sd"></div>';h.appendChild(w)})();</script>
   <div class="zg">
     <div class="zc">
       <h3>Verdien een bijzonder rugnummer</h3>
-      <p>Je rugnummer in de BEATS-feed is normaal groen. Wie in een maand een dagrecord pakt, draagt het hele rest van die maand een speciaal rugnummer, bij al zijn ritten van die maand. Je ziet het ook in de tegels <b>De Langste Dag</b> en <b>De Hoogste Berg</b> op het BAD-tabblad.</p>
+      <p>Je rugnummer in de BEATS-feed is normaal groen. Zet je in een maand een maandrecord, dan krijg je een speciaal rugnummer: de meeste kilometers op één dag (De Langste Dag) of de meeste hoogtemeters op één dag (De Hoogste Berg). Dat draag je de rest van die maand, bij al je ritten van die maand. Je ziet het ook in de tegels <b>De Langste Dag</b> en <b>De Hoogste Berg</b> op het BAD-tabblad.</p>
+      <p>Let op: het nummer op het rugnummer is altijd je eigen rugnummer, nooit je prestatie. Sanne fietst in het eerste voorbeeld 215 km, maar haar rugnummer is 87.</p>
       <div class="zbib" id="rbib"></div>
     </div>
     <div class="zc">
@@ -1058,7 +1059,7 @@ function render(){
   const i=days.indexOf(sel);$("prev").disabled=i<=0;$("next").disabled=i>=days.length-1;
 }
 const RBIB=()=>{const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
-el.innerHTML=`<div class="zr"><span class="fbs">${b(215,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(1729,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim klimt op 22 november 1.729 hoogtemeters op één dag. Zijn ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(48,"yl")}${b(48,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn naam.</p></div></div>`};
+el.innerHTML=`<div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne (rugnummer 87) fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim (rugnummer 142) klimt op 22 november 1.729 hoogtemeters op één dag. Zijn ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner (hier met rugnummer 63) in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn naam.</p></div></div>`};
 const bibJ=(n,c)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
 /* Beste dag van een maand: k=6 kilometers, k=7 hoogtemeters. Bij gelijke stand wint wie het eerst was. */
 function bestDay(list,ym,k){const m=new Map(),t=today();for(const r of list){if(r[0].slice(0,7)!==ym||r[0]>t)continue;const key=r[1]+"|"+r[0];m.set(key,(m.get(key)||0)+(+r[k]||0))}
