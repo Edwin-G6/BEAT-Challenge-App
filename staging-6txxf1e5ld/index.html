@@ -497,6 +497,9 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .zbib{display:grid;gap:14px;margin:6px 0}.zbib .zr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.zbib .zr>div:last-child{flex:1 1 210px;min-width:0}.zbib .zr b.zt{display:block;font-size:15px}.zbib .zr p{margin:2px 0 0;font-size:14px}.zbib .fbs{display:flex;gap:6px;flex:none;width:136px}
 
 .chip .fbib{margin:-2px 0}@media(max-width:700px){.chip .fbib{zoom:.82}}
+
+/* Alle rugnummers (feed, tegels, uitleg, clubtegels) hebben altijd dezelfde afmetingen: 64 x 51 px, ongeacht het ontwerp */
+.feed .fbib,.hofl .fbib,.zbib .fbib,.chip .fbib{box-sizing:border-box;width:64px;height:51px;min-height:51px;max-height:51px;flex:0 0 auto}.feed .fbib .tp,.hofl .fbib .tp,.zbib .fbib .tp,.chip .fbib .tp{height:19px;flex:none}.feed .fbib b,.hofl .fbib b,.zbib .fbib b,.chip .fbib b{height:32px;flex:none;box-sizing:border-box}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
