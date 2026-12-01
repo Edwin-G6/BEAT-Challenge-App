@@ -507,6 +507,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 #bibpop .bph{display:flex;align-items:center;gap:14px;margin-bottom:10px}#bibpop .bph h3{margin:0;font-size:22px;font-weight:900;font-style:italic;letter-spacing:-.02em}
 #bibpop p{margin:0 0 14px;font-size:15px;line-height:1.5}#bibpop button{font:inherit;font-weight:800;border:0;border-radius:999px;background:var(--dt);color:#fff;padding:10px 22px;cursor:pointer;min-height:44px}
 #bibpop .fbib{box-sizing:border-box;width:64px;height:51px;flex:0 0 auto;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+
+.bt{transition:opacity .25s}.bt.bt0{opacity:0}@media (prefers-reduced-motion:reduce){.bt{transition:none}}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
@@ -859,10 +861,10 @@ const FIST="👊";
 async function beatsLoad(force){if(!window.__beatLoad)return;if(!force&&BEATS.busy)return;if(!force&&Date.now()-BEATS.t<20000)return;BEATS.busy=true;
   try{const rows=await window.__beatLoad(),m=new Map();rows.forEach(r=>{let a=m.get(r.item_key);if(!a){a=[];m.set(r.item_key,a)}a.push(r.rider_name)});const ch=!BEATS.ok||JSON.stringify([...m])!==JSON.stringify([...BEATS.m]);BEATS.m=m;BEATS.ok=true;BEATS.t=Date.now();if(ch)renderFeed()}
   catch(e){BEATS.ok=false;BEATS.err=String(e&&(e.message||e));BEATS.t=Date.now();renderFeed();try{console.warn("BEATS laden mislukt:",e&&(e.message||e))}catch(_){}}finally{BEATS.busy=false}}
-function beatRow(key){if(!key)return"";if(!BEATS.ok)return BEATS.err?`<div class="bt"><span class="bcnt">BEAT-knop niet beschikbaar: ${esc(BEATS.err)}</span></div>`:"";const a=BEATS.m.get(key)||[],me=window.__me,on=!!me&&a.includes(me),n=a.length;
+function beatRow(key){if(!key)return"";if(!BEATS.ok&&BEATS.err)return `<div class="bt"><span class="bcnt">BEAT-knop niet beschikbaar: ${esc(BEATS.err)}</span></div>`;const pre=!BEATS.ok,a=pre?[]:(BEATS.m.get(key)||[]),me=window.__me,on=!!me&&a.includes(me),n=a.length;
   const nm=a.slice(0,3).map(esc).join(", ")+(n>3?" en "+(n-3)+" "+(n-3===1?"andere":"anderen"):""),
   tx=n?`<span class="bcnt"><b>${n}</b> ${n===1?"BEAT":"BEATS"}</span>`:"";
-  return `<div class="bt"><button type="button" class="bbtn${on?" on":""}" data-bk="${esc(key)}" aria-pressed="${on}"${me?"":' disabled title="Alleen renners kunnen een BEAT geven"'}>${FIST}<span>Geef een BEAT</span></button>${tx}</div>`}
+  return `<div class="bt${pre?" bt0":""}"><button type="button" class="bbtn${on?" on":""}" data-bk="${esc(key)}" aria-pressed="${on}"${me&&!pre?"":(me?" disabled":' disabled title="Alleen renners kunnen een BEAT geven"')}>${FIST}<span>Geef een BEAT</span></button>${tx}</div>`}
 async function beatToggle(key){const me=window.__me;if(!me||!window.__beatSet)return;const a=(BEATS.m.get(key)||[]).slice(),on=!a.includes(me),old=a.slice();
   if(on)a.push(me);else a.splice(a.indexOf(me),1);BEATS.m.set(key,a);renderFeed();
   try{await window.__beatSet(key,on);track("BEAT gegeven",{op:on?"geef":"terug"})}catch(e){BEATS.m.set(key,old);renderFeed();const t=document.createElement("div");t.className="stg";t.textContent="Je BEAT kon niet worden opgeslagen.";document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}}
@@ -993,11 +995,22 @@ document.addEventListener("click",async e=>{
   try{await window.__pollSet(nw);track("Poll: "+(nw||"ingetrokken"));await pollLoad(true)}
   catch(err){POLLS.ja=old.ja;POLLS.nee=old.nee;POLLS.mine=old.mine;renderPoll();try{console.warn("Stemmen mislukt:",err&&(err.message||err))}catch(_){}}
 });
+/* Feed bijwerken zonder alles te vervangen: bestaande elementen (zoals de avatars) blijven staan, alleen wat verschilt wordt aangepast */
+function morphN(a,b){if(a.nodeType!==b.nodeType){a.replaceWith(b.cloneNode(true));return}
+  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.nodeType!==1)return;
+  if(a.tagName!==b.tagName){a.replaceWith(b.cloneNode(true));return}
+  if(a.outerHTML===b.outerHTML)return;
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  morphK(a,b)}
+function morphK(a,b){const x=a.childNodes,y=b.childNodes;if(x.length!==y.length){a.innerHTML=b.innerHTML;return}for(let i=0;i<x.length;i++)morphN(x[i],y[i])}
+function feedPaint(el,html){const t=document.createElement("div");t.innerHTML=html;morphK(el,t)}
 function renderFeed(){
   const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),JT=r=>{const a=[],H0=jHold(r[0].slice(0,7));if(H0.yl===r[1])a.push("yl");if(H0.lp===r[1])a.push("lp");if(H0.pk===r[1])a.push("pk");if(clubSet().has(r[1]))a.push("cb");return a},JB=r=>{const nr=rugnr(r[1])||"",mem=r[8]||(window.__members&&window.__members.has(r[1])),one=c=>`<div class="fbib${mem?"":" nm"}${c?" "+c+" bk":""}"${c?` data-k="${c}" data-m="${r[0].slice(0,7)}" data-n="${esc(r[1])}" role="button" tabindex="0" aria-label="Wat betekent dit rugnummer?" title="Tik voor uitleg"`:` title="Rugnummer"`}><div class="tp">${BEATLOGO}</div><b style="font-size:${nr.length>4?15:nr.length>3?18:22}px">${esc(nr||r[1].charAt(0))}</b></div>`,j=JT(r);return j.length>1?`<div class="fbs n${j.length}">${j.map(one).join("")}</div>`:one(j[0]||"")},fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
-  el.innerHTML=sh.length?sh.map(o=>{
+  feedPaint(el,sh.length?sh.map(o=>{
     if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h):""}<div class="fct">${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7))}</div>`;
     const r=o.r,rd=new Date(o.ts).toLocaleDateString("sv");
     const k0=r[1]+"|"+r[0],vv=(+r[7]||0)>=1000,cc=r[6]>=100;
@@ -1015,7 +1028,7 @@ function renderFeed(){
     const lb=`<div class="g7l">${ds.map((d,i)=>`<span class="${i===6?"td":""}">${wl(d)}</span>`).join("")}</div>`,G=G7M==="hm"?"hm":"km",gb=(m,t)=>`<button type="button" class="g7b${G===m?" on":""}" data-m="${m}" aria-pressed="${G===m}"><i></i>${t}</button>`;
     const cg=`<div class="fcg" data-m="${G}"><div class="g7h"><small class="g7t" data-w="Laatste 7 dagen">Laatste 7 dagen</small><div class="g7sw" role="group" aria-label="Grafiek tonen in">${gb("km","KM")}${gb("hm","HM")}</div></div><div class="g7v g7vk" role="img" aria-label="Kilometers van de laatste 7 dagen: ${fn(wk)} km in totaal, gemiddeld ${fn(av)} km per dag, op ${act} van de 7 dagen gereden">${g7(vs,25,"km",v=>v>=100?"k3":v>=50?"k2":"k1","Doel: 25 km per dag")}${lb}<div class="g7s"><span><b>${nl(Math.round(av))}</b> km/dag</span><span><b>${act}/7</b> actief</span><span><b>${nl(Math.round(wk))}</b> totaal</span></div></div><div class="g7v g7vh" role="img" aria-label="Hoogtemeters van de laatste 7 dagen: ${fn(wkh)} hm in totaal, gemiddeld ${fn(avh)} hm per dag, op ${acth} van de 7 dagen geklommen">${g7(vh,1000,"hm",v=>v>=1000?"k4":v>=500?"k2":"k1","",false)}${lb}<div class="g7s"><span><b>${nl(Math.round(avh))}</b> hm/dag</span><span><b>${acth}/7</b> met hm</span><span><b>${nl(Math.round(wkh))}</b> totaal</span></div></div>${fmb}</div>`;
     const fk0=r[1]+"|"+r[0],fm1=FIN.get(fk0)&&lastT.get(fk0)===r[10]?FIN.get(fk0):"";
-    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch">${JB(r)}<div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>';
+    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch">${JB(r)}<div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>');
   $("feedmore").hidden=F.items.length<=feedN;
 }
 let syncOn=false;
