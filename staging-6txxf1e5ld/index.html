@@ -512,6 +512,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 
 /* Laadscherm: pas na 0,8 s zichtbaar, zodat het bij snel laden niet even oplicht */
 .gc.ld{opacity:0;animation:gcld .3s .8s forwards}@keyframes gcld{to{opacity:1}}
+
+.fsk{height:150px;border-radius:20px;background:var(--hl);border:1px solid var(--line);margin:0 0 14px;animation:fskp 1.4s ease-in-out infinite}@keyframes fskp{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.fsk{animation:none}}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
@@ -1009,8 +1011,11 @@ function morphN(a,b){if(a.nodeType!==b.nodeType){a.replaceWith(b.cloneNode(true)
   morphK(a,b)}
 function morphK(a,b){const x=a.childNodes,y=b.childNodes;if(x.length!==y.length){a.innerHTML=b.innerHTML;return}for(let i=0;i<x.length;i++)morphN(x[i],y[i])}
 function feedPaint(el,html){const t=document.createElement("div");t.innerHTML=html;morphK(el,t)}
+let FEEDOK=false;const feedGo=()=>{if(FEEDOK)return;FEEDOK=true;try{renderFeed()}catch(e){}};setTimeout(feedGo,3500);
 function renderFeed(){
-  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),JT=r=>{const a=[],H0=jHold(r[0].slice(0,7));if(H0.yl===r[1])a.push("yl");if(H0.lp===r[1])a.push("lp");if(H0.pk===r[1])a.push("pk");if(clubSet().has(r[1]))a.push("cb");return a},JB=r=>{const nr=rugnr(r[1])||"",mem=r[8]||(window.__members&&window.__members.has(r[1])),one=c=>`<div class="fbib${mem?"":" nm"}${c?" "+c+" bk":""}"${c?` data-k="${c}" data-m="${r[0].slice(0,7)}" data-n="${esc(r[1])}" role="button" tabindex="0" aria-label="Wat betekent dit rugnummer?" title="Tik voor uitleg"`:` title="Rugnummer"`}><div class="tp">${BEATLOGO}</div><b style="font-size:${nr.length>4?15:nr.length>3?18:22}px">${esc(nr||r[1].charAt(0))}</b></div>`,j=JT(r);return j.length>1?`<div class="fbs n${j.length}">${j.map(one).join("")}</div>`:one(j[0]||"")},fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
+  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();
+  if(!FEEDOK){feedPaint(el,'<div class="fsk" aria-hidden="true"></div><div class="fsk" aria-hidden="true"></div><div class="fsk" aria-hidden="true"></div>');$("feedmore").hidden=true;return}
+  const F=feedItems(),JT=r=>{const a=[],H0=jHold(r[0].slice(0,7));if(H0.yl===r[1])a.push("yl");if(H0.lp===r[1])a.push("lp");if(H0.pk===r[1])a.push("pk");if(clubSet().has(r[1]))a.push("cb");return a},JB=r=>{const nr=rugnr(r[1])||"",mem=r[8]||(window.__members&&window.__members.has(r[1])),one=c=>`<div class="fbib${mem?"":" nm"}${c?" "+c+" bk":""}"${c?` data-k="${c}" data-m="${r[0].slice(0,7)}" data-n="${esc(r[1])}" role="button" tabindex="0" aria-label="Wat betekent dit rugnummer?" title="Tik voor uitleg"`:` title="Rugnummer"`}><div class="tp">${BEATLOGO}</div><b style="font-size:${nr.length>4?15:nr.length>3?18:22}px">${esc(nr||r[1].charAt(0))}</b></div>`,j=JT(r);return j.length>1?`<div class="fbs n${j.length}">${j.map(one).join("")}</div>`:one(j[0]||"")},fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   feedPaint(el,sh.length?sh.map(o=>{
@@ -1212,7 +1217,7 @@ const byDate=list=>{const m=new Map();for(const r of list){if(!m.has(r[0]))m.set
 const mergeDays=(base,add)=>{const m=byDate(base);for(const [d,v] of byDate(add))m.set(d,v);return [...m.values()].flat()};
 async function loadDb(){
   try{DB=window.claude&&claude.use?await claude.use("db"):null}catch(e){DB=null}
-  if(!DB)return;
+  if(!DB){feedGo();return}
   try{
     const snap=await DB.collection("days").limit(500).get();
     const saved=[];snap.docs.forEach(d=>{const x=d.data();if(x&&Array.isArray(x.rows))saved.push(...x.rows.filter(r=>r[0]>=BSTART))});
@@ -1221,7 +1226,7 @@ async function loadDb(){
   if(window.__fbListen){
     try{await window.__fbListen("entries",docs=>{
       const got=[];docs.forEach(d=>{const x=d.data();if(x&&x.date>=BSTART&&x.name)got.push(entRow(x,d.id))});
-      ENT=got;init(sel);
+      ENT=got;FEEDOK=true;init(sel);
       if($("dlg").open)elist();
     },()=>loadEntriesOnce())}catch(e){loadEntriesOnce()}
   }else loadEntriesOnce();
@@ -1234,8 +1239,9 @@ async function loadEntriesOnce(){
   try{
     const es=await DB.collection("entries").limit(2000).get(),got=[];
     es.docs.forEach(d=>{const x=d.data();if(x&&x.date>=BSTART&&x.name)got.push(entRow(x,d.id))});
-    if(got.length){const k=new Set(ENT.map(r=>r[9]));ENT=ENT.concat(got.filter(r=>!k.has(r[9])));init(sel)}
+    if(got.length){const k=new Set(ENT.map(r=>r[9]));ENT=ENT.concat(got.filter(r=>!k.has(r[9])));FEEDOK=true;init(sel)}
   }catch(e){}
+  feedGo();
 }
 /* Maandslot: een maand kan nog worden aangevuld tot en met de 1e van de volgende maand */
 const lockMin=()=>{const t=today();let y=+t.slice(0,4),m=+t.slice(5,7);if(+t.slice(8)===1){m--;if(m<1){m=12;y--}}const k=`${y}-${String(m).padStart(2,"0")}-01`;return k<BSTART?BSTART:k};
