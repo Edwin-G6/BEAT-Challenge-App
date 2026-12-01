@@ -517,7 +517,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 <body data-view="feed">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bedRed" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .84  0 0 0 0 .10  0 0 0 0 .14  0 0 0 1 0"/></filter></svg>
 <script>if(window.IS_STAGING){var b=document.createElement("div");b.className="stg";b.textContent="STAGING – testomgeving";document.body.appendChild(b);document.addEventListener("DOMContentLoaded",function(){var bl=document.querySelector(".beta");if(bl)bl.textContent+=" · STAGING · SUPABASE"})}</script>
-<div id="gate"><div class="gc"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><img class="lad" src="bot/ongeduld.webp" width="335" height="421" alt="De BED ploegleider kijkt op zijn horloge" id="ladimg"><script>if(window.AV==="v"){var li=document.getElementById("ladimg");li.src="bot/v/ongeduld.webp";li.width=386;li.height=401}</script><p>Even laden…</p></div></div>
+<div id="gate"><div class="gc"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><img class="lad" src="bot/ongeduld.webp" width="335" height="421" alt="De BED ploegleider kijkt op het horloge" id="ladimg"><script>if(window.AV==="v"){var li=document.getElementById("ladimg");li.src="bot/v/ongeduld.webp";li.width=386;li.height=401}</script><p>Even laden…</p></div></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><div class="bl">B</div><div><div class="bt">BEAT<br>Every Day</div><div class="beta">BETA versie 2.07</div></div></div>
@@ -649,7 +649,7 @@ w.innerHTML=f+'<div class="sd"></div>';h.appendChild(w)})();</script>
     </div>
     <div class="zc">
       <h3>Zo werkt het</h3>
-      <p><b>Eén bezitter.</b> Van elk speciaal rugnummer is er per maand maar één bezitter. Verbetert iemand anders het record, dan neemt die het rugnummer over en is de vorige bezitter weer groen, ook op zijn eerdere ritten van die maand. Bij een gelijke stand houdt de eerste het rugnummer.</p>
+      <p><b>Eén bezitter.</b> Van elk speciaal rugnummer is er per maand maar één bezitter. Verbetert iemand anders het record, dan neemt die het rugnummer over en is de vorige bezitter weer groen, ook op de eerdere ritten van die maand. Bij een gelijke stand houdt de eerste het rugnummer.</p>
       <p><b>Blijft in die maand van jou.</b> Heb je een rugnummer verdiend en is de maand voorbij, dan blijft het bij jouw ritten van die maand staan, ook in de tegels van die maand. Op de 1e van de volgende maand begint iedereen weer opnieuw.</p>
       <p><b>Meer dan één.</b> Heb je in dezelfde maand zowel de Langste Dag als de Hoogste Berg, dan staan beide rugnummers naast elkaar voor je naam.</p>
     </div>
@@ -1059,7 +1059,7 @@ function render(){
   const i=days.indexOf(sel);$("prev").disabled=i<=0;$("next").disabled=i>=days.length-1;
 }
 const RBIB=()=>{const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
-el.innerHTML=`<div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne (rugnummer 87) fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim (rugnummer 142) klimt op 22 november 1.729 hoogtemeters op één dag. Zijn ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner (hier met rugnummer 63) in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn naam.</p></div></div>`};
+el.innerHTML=`<div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne (rugnummer 87) fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim (rugnummer 142) klimt op 22 november 1.729 hoogtemeters op één dag. Zijn of haar ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner (hier met rugnummer 63) in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn of haar naam.</p></div></div>`};
 const bibJ=(n,c)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
 /* Beste dag van een maand: k=6 kilometers, k=7 hoogtemeters. Bij gelijke stand wint wie het eerst was. */
 function bestDay(list,ym,k){const m=new Map(),t=today();for(const r of list){if(r[0].slice(0,7)!==ym||r[0]>t)continue;const key=r[1]+"|"+r[0];m.set(key,(m.get(key)||0)+(+r[k]||0))}
