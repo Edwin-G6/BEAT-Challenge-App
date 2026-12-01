@@ -962,7 +962,7 @@ document.addEventListener("click",async e=>{
   catch(err){POLLS.ja=old.ja;POLLS.nee=old.nee;POLLS.mine=old.mine;renderPoll();try{console.warn("Stemmen mislukt:",err&&(err.message||err))}catch(_){}}
 });
 function renderFeed(){
-  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),H0=jHold(),cmo=H0.cm,JT=r=>{const a=[];if(r[0].slice(0,7)===cmo){if(H0.yl===r[1])a.push("yl");if(H0.lp===r[1])a.push("lp");if(H0.pk===r[1])a.push("pk")}return a},JB=r=>{const nr=rugnr(r[1])||"",mem=r[8]||(window.__members&&window.__members.has(r[1])),one=c=>`<div class="fbib${mem?"":" nm"}${c?" "+c:""}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${nr.length>4?15:nr.length>3?18:22}px">${esc(nr||r[1].charAt(0))}</b></div>`,j=JT(r);return j.length>1?`<div class="fbs n${j.length}">${j.map(one).join("")}</div>`:one(j[0]||"")},fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
+  const el=$("feedl");if(!el)return;BEATS.shown=1;beatsLoad();const F=feedItems(),JT=r=>{const a=[],H0=jHold(r[0].slice(0,7));if(H0.yl===r[1])a.push("yl");if(H0.lp===r[1])a.push("lp");if(H0.pk===r[1])a.push("pk");return a},JB=r=>{const nr=rugnr(r[1])||"",mem=r[8]||(window.__members&&window.__members.has(r[1])),one=c=>`<div class="fbib${mem?"":" nm"}${c?" "+c:""}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${nr.length>4?15:nr.length>3?18:22}px">${esc(nr||r[1].charAt(0))}</b></div>`,j=JT(r);return j.length>1?`<div class="fbs n${j.length}">${j.map(one).join("")}</div>`:one(j[0]||"")},fn=v=>nl(Math.round(v*10)/10),mk=(l,v)=>`<div class="fcp"><small>${l}</small><b>${v}</b></div>`;
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   el.innerHTML=sh.length?sh.map(o=>{
@@ -1054,9 +1054,9 @@ function monthLead(list,ym){
   return lead}
 /* Speciale rugnummers: er is maar één bezitter per trui (de huidige), dat geldt ook voor eerdere ritten van de lopende maand */
 const LPON=false;/* lapjestrui + tegel De langste maand: gebouwd, nog niet live */
-function jHold(){const cm=today().slice(0,7),E=eff(),y=bestDay(E,cm,6),p=bestDay(E,cm,7),l=monthLead(E,cm),ll=l.length?l[l.length-1]:null;return {cm,yl:y&&y.name,lp:LPON&&ll?ll.name:null,pk:p&&p.name}}
+const JHC={};function jHold(ym){const E=eff(),cm=ym||today().slice(0,7),ck=cm+"|"+E.length+"|"+today(),c=JHC[ck];if(c)return c;const y=bestDay(E,cm,6),p=bestDay(E,cm,7),l=monthLead(E,cm),ll=l.length?l[l.length-1]:null;return JHC[ck]={cm,yl:y&&y.name,lp:LPON&&ll?ll.name:null,pk:p&&p.name}}
 function renderLangste(ym){
-  const mn=new Date(ym+"-01T12:00:00").toLocaleDateString("nl-NL",{month:"long",year:"numeric"}),lg=bestDay(rows,ym,6),hb=bestDay(rows,ym,7),H=jHold(),cl=(n,k)=>ym===H.cm&&H[k]===n?k:"";
+  const mn=new Date(ym+"-01T12:00:00").toLocaleDateString("nl-NL",{month:"long",year:"numeric"}),lg=bestDay(rows,ym,6),hb=bestDay(rows,ym,7),H=jHold(ym),cl=(n,k)=>H[k]===n?k:"";
   $("hofl").innerHTML=`<div class="ki">${ic("gauge",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De langste dag</h2></div>`+(lg?`<div class="lnm"><span class="lnw">${bibJ(lg.name,cl(lg.name,"yl"))}<span class="ln">${esc(lg.name)}</span></span><span class="ld">${dl(lg.d)}</span></div><div class="lk"><b>${f0(lg.v)}<small>KM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen ritten deze maand</span></div>`);
   const el=$("hofh");if(el)el.innerHTML=`<div class="ki">${ic("mountain",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De hoogste berg</h2></div>`+(hb?`<div class="lnm"><span class="lnw">${bibJ(hb.name,cl(hb.name,"pk"))}<span class="ln">${esc(hb.name)}</span></span><span class="ld">${dl(hb.d)}</span></div><div class="lk"><b>${f0(hb.v)}<small>HM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen hoogtemeters deze maand</span></div>`);
   const em=$("hofm");if(em&&LPON){em.hidden=false;const lead=monthLead(rows,ym),L=lead.length?lead[lead.length-1]:null;let runs="";
