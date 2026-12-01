@@ -643,14 +643,14 @@ w.innerHTML=f+'<div class="sd"></div>';h.appendChild(w)})();</script>
   <div class="zg">
     <div class="zc">
       <h3>Verdien een bijzonder rugnummer</h3>
-      <p>Je rugnummer in de BEATS-feed is normaal groen. Wie in een maand een dagrecord pakt, draagt het hele rest van die maand een speciaal rugnummer, bij al zijn ritten van die maand. Je ziet het ook in de tegels <b>De langste dag</b> en <b>De hoogste berg</b> op het BAD-tabblad.</p>
+      <p>Je rugnummer in de BEATS-feed is normaal groen. Wie in een maand een dagrecord pakt, draagt het hele rest van die maand een speciaal rugnummer, bij al zijn ritten van die maand. Je ziet het ook in de tegels <b>De Langste Dag</b> en <b>De Hoogste Berg</b> op het BAD-tabblad.</p>
       <div class="zbib" id="rbib"></div>
     </div>
     <div class="zc">
       <h3>Zo werkt het</h3>
       <p><b>Eén bezitter.</b> Van elk speciaal rugnummer is er per maand maar één bezitter. Verbetert iemand anders het record, dan neemt die het rugnummer over en is de vorige bezitter weer groen, ook op zijn eerdere ritten van die maand. Bij een gelijke stand houdt de eerste het rugnummer.</p>
       <p><b>Blijft in die maand van jou.</b> Heb je een rugnummer verdiend en is de maand voorbij, dan blijft het bij jouw ritten van die maand staan, ook in de tegels van die maand. Op de 1e van de volgende maand begint iedereen weer opnieuw.</p>
-      <p><b>Meer dan één.</b> Heb je in dezelfde maand zowel de langste dag als de hoogste berg, dan staan beide rugnummers naast elkaar voor je naam.</p>
+      <p><b>Meer dan één.</b> Heb je in dezelfde maand zowel de Langste Dag als de Hoogste Berg, dan staan beide rugnummers naast elkaar voor je naam.</p>
     </div>
   </div>
 
@@ -1058,7 +1058,7 @@ function render(){
   const i=days.indexOf(sel);$("prev").disabled=i<=0;$("next").disabled=i>=days.length-1;
 }
 const RBIB=()=>{const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
-el.innerHTML=`<div class="zr"><span class="fbs">${b(215,"yl")}</span><div><b class="zt">De langste dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(1729,"pk")}</span><div><b class="zt">De hoogste berg (rode berg met stippen)</b><p>Voorbeeld: Tim klimt op 22 november 1.729 hoogtemeters op één dag. Zijn ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(48,"yl")}${b(48,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner in dezelfde maand de langste dag én de hoogste berg, dan staan de twee rugnummers naast elkaar voor zijn naam.</p></div></div>`};
+el.innerHTML=`<div class="zr"><span class="fbs">${b(215,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(1729,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim klimt op 22 november 1.729 hoogtemeters op één dag. Zijn ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(48,"yl")}${b(48,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn naam.</p></div></div>`};
 const bibJ=(n,c)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
 /* Beste dag van een maand: k=6 kilometers, k=7 hoogtemeters. Bij gelijke stand wint wie het eerst was. */
 function bestDay(list,ym,k){const m=new Map(),t=today();for(const r of list){if(r[0].slice(0,7)!==ym||r[0]>t)continue;const key=r[1]+"|"+r[0];m.set(key,(m.get(key)||0)+(+r[k]||0))}
@@ -1076,8 +1076,8 @@ const LPON=false;/* lapjestrui + tegel De langste maand: gebouwd, nog niet live 
 const JHC={};function jHold(ym){const E=eff(),cm=ym||today().slice(0,7),ck=cm+"|"+E.length+"|"+today(),c=JHC[ck];if(c)return c;const y=bestDay(E,cm,6),p=bestDay(E,cm,7),l=monthLead(E,cm),ll=l.length?l[l.length-1]:null;return JHC[ck]={cm,yl:y&&y.name,lp:LPON&&ll?ll.name:null,pk:p&&p.name}}
 function renderLangste(ym){
   const mn=new Date(ym+"-01T12:00:00").toLocaleDateString("nl-NL",{month:"long",year:"numeric"}),lg=bestDay(rows,ym,6),hb=bestDay(rows,ym,7),H=jHold(ym),cl=(n,k)=>H[k]===n?k:"";
-  $("hofl").innerHTML=`<div class="ki">${ic("gauge",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De langste dag</h2></div>`+(lg?`<div class="lnm"><span class="lnw">${bibJ(lg.name,cl(lg.name,"yl"))}<span class="ln">${esc(lg.name)}</span></span><span class="ld">${dl(lg.d)}</span></div><div class="lk"><b>${f0(lg.v)}<small>KM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen ritten deze maand</span></div>`);
-  const el=$("hofh");if(el)el.innerHTML=`<div class="ki">${ic("mountain",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De hoogste berg</h2></div>`+(hb?`<div class="lnm"><span class="lnw">${bibJ(hb.name,cl(hb.name,"pk"))}<span class="ln">${esc(hb.name)}</span></span><span class="ld">${dl(hb.d)}</span></div><div class="lk"><b>${f0(hb.v)}<small>HM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen hoogtemeters deze maand</span></div>`);
+  $("hofl").innerHTML=`<div class="ki">${ic("gauge",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De Langste Dag</h2></div>`+(lg?`<div class="lnm"><span class="lnw">${bibJ(lg.name,cl(lg.name,"yl"))}<span class="ln">${esc(lg.name)}</span></span><span class="ld">${dl(lg.d)}</span></div><div class="lk"><b>${f0(lg.v)}<small>KM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen ritten deze maand</span></div>`);
+  const el=$("hofh");if(el)el.innerHTML=`<div class="ki">${ic("mountain",28)}</div><div class="lt"><div class="sub">Dagrecord · ${mn}</div><h2>De Hoogste Berg</h2></div>`+(hb?`<div class="lnm"><span class="lnw">${bibJ(hb.name,cl(hb.name,"pk"))}<span class="ln">${esc(hb.name)}</span></span><span class="ld">${dl(hb.d)}</span></div><div class="lk"><b>${f0(hb.v)}<small>HM</small></b></div>`:`<div class="lnm"><span class="ld lm">Nog geen hoogtemeters deze maand</span></div>`);
   const em=$("hofm");if(em&&LPON){em.hidden=false;const lead=monthLead(rows,ym),L=lead.length?lead[lead.length-1]:null;let runs="";
     if(L){const t=today(),last=ym===t.slice(0,7)?t:ym+"-"+String(new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate()).padStart(2,"0"),R=[];
       lead.forEach((x,i)=>{if(!R.length||R[R.length-1].name!==x.name)R.push({name:x.name,a:x.d})});
