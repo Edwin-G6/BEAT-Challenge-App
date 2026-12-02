@@ -514,8 +514,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 
 /* Lijst met aangemelde renners onder de kaart: compact, nieuwste bovenaan */
 .mapl[hidden]{display:none}.mapl h2{margin:0 0 6px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em}.mapl h2 span{font-weight:700;font-style:normal;color:var(--mute);font-size:14px}
-.mapl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 22px;max-height:380px;overflow:auto}
-.mapl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}.mapl li b{font-weight:800;white-space:nowrap}.mapl li span{color:var(--mute);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.mapl li.me b{color:var(--dt)}
+.mapl ol{list-style:none;margin:0;padding:0;columns:230px;column-gap:28px;column-rule:1.5px solid var(--mute)}
+.mapl li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}.mapl li b{font-weight:800;white-space:nowrap}.mapl li span{color:var(--mute);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.mapl li.me b{color:var(--dt)}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
