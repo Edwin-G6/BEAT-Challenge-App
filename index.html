@@ -517,6 +517,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .mapl .mapn{margin:0 0 10px;color:var(--mute);font-size:13px;font-weight:600}.mapl h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}.mapl .mapfn{margin:10px 0 0;font-weight:500}
 .mapl ol{list-style:none;margin:0;padding:0;columns:230px;column-gap:28px;column-rule:1.5px solid var(--mute)}
 .mapl li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}.mapl li b{font-weight:800;white-space:nowrap}.mapl li span{color:var(--mute);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.mapl li.me b{color:var(--dt)}
+.w b.me{color:var(--dt)}
 </style>
 <!-- Omgeving: staging = het mapadres begint met /staging (testomgeving, niet indexeren) -->
 <script>
@@ -1151,7 +1152,7 @@ function renderHof(){
   if(!ms.includes(hofM))hofM=ms.includes(cur)?cur:ms[ms.length-1];
   const y=+hofM.slice(0,4),m=+hofM.slice(5,7),n=new Date(y,m,0).getDate(),bd=byDate(rows);
   const win=(dm,k)=>{let b=null;for(const o of dm.values())if(Math.round(o[k])>0&&(!b||o[k]>b[k]))b=o;return b};
-  const wc=(w,k,u)=>w?`<div class="w"><b>${esc(w.name)}</b><i>${f0(w[k])} ${u}</i></div>`:"·";
+  const wc=(w,k,u)=>w?`<div class="w"><b${w.name===window.__me?' class="me"':""}>${esc(w.name)}</b><i>${f0(w[k])} ${u}</i></div>`:"·";
   let h="";
   for(let d=1;d<=n;d++){
     const key=`${hofM}-${String(d).padStart(2,"0")}`,dm=agg(bd.get(key)||[]),fu=key>t;
@@ -1167,7 +1168,7 @@ function renderHof(){
     const top=(l,k)=>{let b=null;for(const o of agg(rows.filter(r=>r[0].startsWith(ym))).values())if(Math.round(o[k])>0&&(!b||o[k]>b.v))b={name:o.name,v:o[k]};return b};
     let ld=null;for(let d=1;d<=nn;d++){const key=`${ym}-${String(d).padStart(2,"0")}`;for(const o of agg(bd.get(key)||[]).values())if(Math.round(o.tot)>0&&(!ld||o.tot>ld.v))ld={name:o.name,v:o.tot,key}}
     return {st:t<=end?0:t===nf?1:2,w:[[top(0,"out"),"KM"],[top(0,"in"),"KM"],[top(0,"hm"),"HM"],[ld,"KM"]]}};
-  const mcell=(w,u,st)=>w?`<td><div class="w"><b>${esc(w.name)}</b><i>${f0(w.v)} ${u}</i></div></td>`:`<td>·</td>`;
+  const mcell=(w,u,st)=>w?`<td><div class="w"><b${w.name===window.__me?' class="me"':""}>${esc(w.name)}</b><i>${f0(w.v)} ${u}</i></div></td>`:`<td>·</td>`;
   $("mwt").tHead.innerHTML=`<tr><th>Maand</th><th><span class="hth">${ic("bike",16)}<span>Road<span class="hm"> Warrior</span></span></span></th><th><span class="hth">${ic("zap",16)}<span>Zwift<span class="hm"> Warrior</span></span></span></th><th><span class="hth">${ic("mountain",16)}<span>Berg<span class="hm">baas</span></span></span></th><th><span class="hth">${ic("gauge",16)}<span>Langste<span class="hm"> dag</span></span></span></th></tr>`;
   $("mwb").innerHTML=ms.filter(x=>x>=START.slice(0,7)).reverse().map(x=>{const r=mw(x);return `<tr class="${r.st===0?"fu":""}"><td>${mnm(x).replace(/ ([^ ]+)$/,"<span class=\"hm\"> $1</span>")}${r.st===0?`<span class="sub mws">loopt nog</span>`:r.st===1?`<span class="sub mws">voorlopig</span>`:""}</td>`+r.w.map(([w,u])=>mcell(w,u)).join("")+`</tr>`}).join("")||`<tr><td colspan="5" class="empty">Nog geen maanden.</td></tr>`;
   $("hoft").tHead.innerHTML=`<tr><th>Dag</th><th><span class="hth">${ic("bike",16)}<span>Road<span class="hm"> Warrior</span></span></span></th><th><span class="hth">${ic("zap",16)}<span>Zwift<span class="hm"> Warrior</span></span></span></th><th><span class="hth">${ic("mountain",16)}<span>Berg<span class="hm">baas</span></span></span></th></tr>`;
@@ -1505,7 +1506,7 @@ async function startSupabase(){
   /* Rugnummerregister: wie nog wacht, vraagt opnieuw om een nummer */
   if(rd&&(rd.status!=="actief"||!rd.bib)&&!isAdmin){try{const q=await sb.rpc("vraag_mijn_nummer");if(!q.error&&q.data&&q.data.bib)rd=q.data}catch(e){}}
   if(rd&&(rd.status!=="actief"||!rd.bib)&&!isAdmin)await stop('','wacht');
-  window.__me=rd&&rd.display_name||null;
+  window.__me=rd&&rd.display_name||null;try{if(typeof renderHof==="function")renderHof()}catch(e){}
   /* Rugnummerregister: privé-melding na een nieuw rugnummer (één keer) */
   if(rd&&rd.bib)(async()=>{try{
     const q=await sb.rpc("mijn_rugnummer_melding");const m=q&&!q.error&&q.data;if(!m||!m.nieuw)return;
