@@ -145,7 +145,7 @@ async function earnInfo(tk,bib){
       if(Math.round(o.hm)>0&&(!bp||o.hm>bp.v||(o.hm===bp.v&&d<bp.d)))bp={n,d,v:o.hm}});
     const [y,m]=ym.split("-").map(Number),need=new Date(y,m,0).getDate()*25;let t=0;RIT.forEach((x,d)=>{if(d.slice(0,7)===ym)t+=x.km});
     const it=[];
-    if(FDM[ym]&&Math.round(t*100)/100>=need)it.push({k:"fd",t:"Finisher "+FDM[ym],s:"Maandoel van "+need.toLocaleString("nl-NL")+" km gehaald"});
+    if(FDM[ym]&&Math.round(t*100)/100>=need)it.push({k:"fd",t:"De Grand Kerstballon",s:"Finisher "+FDM[ym]+" · maandoel van "+need.toLocaleString("nl-NL")+" km gehaald"});
     if(by&&by.n.endsWith(sfx))it.push({k:"yl",t:"De Langste Dag",s:fmt(by.v)+" km op "+(+by.d.slice(8))+" "+MAANDEN[m-1]});
     if(bp&&bp.n.endsWith(sfx))it.push({k:"pk",t:"De Hoogste Berg",s:Math.round(bp.v).toLocaleString("nl-NL")+" hm op "+(+bp.d.slice(8))+" "+MAANDEN[m-1]});
     res.push({ym,it})});
