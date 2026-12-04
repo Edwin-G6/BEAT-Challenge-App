@@ -279,8 +279,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .snw{--sf:#fff;position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
 .snw .sf{position:absolute;top:-12px;border-radius:50%;background:var(--sf);opacity:.85;animation:snf var(--d) linear var(--l) infinite;will-change:transform}
 @keyframes snf{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--x),95px,0)}100%{transform:translate3d(0,190px,0)}}
-.snw .sd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sd) * 1.05);background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2040'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2014C60%206%20120%2018%20200%2012S340%206%20400%2013V40H0Z'%20fill='%23f4fbfc'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;z-index:2}
-.snw .sd2{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sd) * 1.25 + 4px);background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2040'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%209C70%2016%20130%204%20210%2010S340%2015%20400%208V40H0Z'%20fill='%239fc4cf'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;z-index:1;opacity:.85}
+.snw .sd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sd) * 1.05);background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2040'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2014C60%206%20120%2018%20200%2012S340%206%20400%2013V40H0Z'%20fill='%23ffffff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;z-index:2}
 .snw .scn{position:absolute;left:0;right:0;bottom:calc(var(--sd) - 8px);height:0;z-index:3}
 @media (prefers-reduced-motion:reduce){.snw .sf{animation:none}.snw .sf{top:calc(var(--l) * -1 * 9px + 12px);transform:none}}
 .tb h1 em{font-style:inherit;color:var(--dt)}
@@ -636,7 +635,7 @@ h.classList.add("xmas");h.style.setProperty("--sd",sd+"px");h.setAttribute("data
 var w=document.createElement("div");w.className="snw";w.setAttribute("aria-hidden","true");var n=22+Math.round(d*.6),x="";for(var i=0;i<n;i++){var z=2+Math.random()*3.2;x+='<i class="sf" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--d:'+(6+Math.random()*6).toFixed(1)+'s;--l:-'+(Math.random()*10).toFixed(1)+'s;--x:'+(Math.random()*40-20).toFixed(0)+'px"></i>'}
 /* De story: hier komen de dagelijkse aanvullingen, per datum. Elk onderdeel verschijnt vanaf zijn datum. */
 var STORY=[];var sc="";STORY.forEach(function(e){if(e.d<=dag)sc+=e.h});
-w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd2"></div><div class="sd"></div>';h.appendChild(w)})();</script>
+w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div>';h.appendChild(w)})();</script>
   <div id="feedl"></div>
   <button class="fm" id="feedmore" hidden>Toon eerdere BEATS</button>
 </div>
