@@ -1488,7 +1488,7 @@ async function startSupabase(){
       if(/\d/.test(f)){m.textContent="Vul je voornaam zonder cijfers in.";return}
       b.disabled=true;m.textContent="Bezig…";
       const r=await sb.rpc("signup_rider",{p_first:f,p_last:l,p_claimed:n?parseInt(n,10):null});
-      if(r.error||!r.data){m.textContent=/ongeldige naam/i.test((r.error&&r.error.message)||"")?"Controleer je naam en probeer het opnieuw.":"Aanmelden mislukt: "+((r.error&&r.error.message)||"onbekende fout");b.disabled=false;return}
+      if(r.error||!r.data){m.textContent=/ongeldige naam/i.test((r.error&&r.error.message)||"")?"Controleer je naam en probeer het opnieuw.":/al_account:/.test((r.error&&r.error.message)||"")?"Je hebt al een account met een ander e-mailadres: "+r.error.message.split("al_account:")[1].trim()+". Log uit en log in met dat e-mailadres.":"Aanmelden mislukt: "+((r.error&&r.error.message)||"onbekende fout");b.disabled=false;return}
       track("Aanmelden: voltooid");
       res(r.data);
     };
@@ -1506,6 +1506,8 @@ async function startSupabase(){
   const rr=await sb.from("riders").select("first_name,last_name,display_name,status,bib").eq("email",(u.email||"").toLowerCase()).maybeSingle();
   if(rr.error&&!isAdmin)await stop('<p>Je gegevens konden niet worden opgehaald ('+gx(rr.error.message)+').</p>');
   let rd=rr.data;
+  /* Mogelijk dubbel account: dit adres hoort al bij een account met een ander e-mailadres */
+  if(!rd&&!isAdmin){try{const q=await sb.rpc("mijn_ander_account");if(!q.error&&q.data)await stop('<p>Je hebt al een account bij BEAT Every Day met een ander e-mailadres: <b>'+gx(q.data)+'</b>.</p><p>Log uit en log daarna in met dat e-mailadres. Zo blijven al je ritten bij elkaar.</p>')}catch(e){}}
   if(!rd&&!isAdmin)rd=await signupForm();
   /* Rugnummerregister: wie nog wacht, vraagt opnieuw om een nummer */
   if(rd&&(rd.status!=="actief"||!rd.bib)&&!isAdmin){try{const q=await sb.rpc("vraag_mijn_nummer");if(!q.error&&q.data&&q.data.bib)rd=q.data}catch(e){}}
