@@ -517,6 +517,9 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .fsk{height:150px;border-radius:20px;background:var(--hl);border:1px solid var(--line);margin:0 0 14px;animation:fskp 1.4s ease-in-out infinite}@keyframes fskp{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.fsk{animation:none}}
 
 /* Lijst met aangemelde renners onder de kaart: compact, nieuwste bovenaan */
+.bmcode[hidden]{display:none}.nobeat .kaart .bmcode{display:none}.bmcode h2{margin:0 0 12px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase}.bmcode h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}
+.bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;display:block;padding:8px 14px;border:2px solid #2a7a74;border-radius:10px;background:#2a7a74;color:#fff;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:var(--dt);font-weight:900;margin:0 .35em 0 .3em}
+.bmcode .bkr{margin:0 0 12px;font-size:14.5px;line-height:1.5}.bmcode .bkr:last-child{margin-bottom:0}.bmcode .bkr>b:first-child{font-weight:900}.bmcode .bkh i{color:#fff}@media(min-width:700px){.bmcode #bmcodeb{display:grid;grid-template-columns:max-content minmax(0,1fr)}.bmcode .bk{display:grid;grid-template-columns:subgrid;grid-column:1/-1}.bmcode .bk>*{grid-column:1/-1}.bmcode .bk>.bkh{grid-column:1;padding:7px 28px 7px 14px}}.bmcode .bkp{margin:0;color:var(--mute);font-size:14px;font-style:italic}
 .mapl[hidden]{display:none}.mapl h2{margin:0 0 2px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em}.mapl h2 span{font-weight:700;font-style:normal;color:var(--mute);font-size:14px}
 .mapl .mapn{margin:0 0 10px;color:var(--mute);font-size:13px;font-weight:600}.mapl h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}.mapl .mapfn{margin:10px 0 0;font-weight:500}
 .mapl ol{list-style:none;margin:0;padding:0;columns:230px;column-gap:28px;column-rule:1.5px solid var(--mute)}
@@ -627,6 +630,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
   <section class="card tb"><div class="mbadge">★ Members only · BEAT-leden</div><h1>BED <em>Bike Messenger</em></h1><p class="sub" style="margin:6px 0 0">Lukt het ons om één BEAT-tas door het hele BEAT peloton te laten reizen? Van renner naar renner? Doe je mee? Zet jezelf dan op de kaart door je postcode in te geven bij ‘Mijn profiel’ (vind je in het menu).</p></section>
   <section class="kaartlock" id="klock"></section>
   <section class="card mapc"><div class="bmc" id="bmc"><div class="bmcl">De bike messenger begint over</div><div class="bmcn" id="bmcn" aria-live="off"><span><b id="bmd">--</b><small>dagen</small></span><span><b id="bmh">--</b><small>uur</small></span><span><b id="bmm">--</b><small>min</small></span><span><b id="bms">--</b><small>sec</small></span></div><div class="bmcs">Start: 1 januari 2027, 0.00 uur</div><div class="bmct">De tas is nu bij: <b>Edwin-6</b></div><div class="bmct">De tas gaat naar renner: <b>1 jan bekend</b></div></div><div id="mapw"></div><div class="mapcap" id="mapcap"></div><div class="meting" id="meta"></div></section>
+  <section class="card bmcode" id="bmcode" hidden aria-labelledby="bmcode-h"><h2 id="bmcode-h">Bike Messenger <span class="gr">Code</span></h2><div id="bmcodeb"></div></section>
   <section class="card mapl" id="mapl" hidden aria-labelledby="mapl-h"><h2 id="mapl-h">Aangemelde <span class="gr">renners</span> <span id="mapln"></span></h2><p class="mapn" id="maplsub">Renners in volgorde van aanmelding, meest recente aanmeldingen eerst.</p><ol id="maplist"></ol><p class="mapn mapfn">Plaatsnaam o.b.v. wat het systeem ervan heeft gemaakt. Klopt de plaats niet precies? Laat het dan even weten in Het Online Clubhuis, in de Every Day space.</p></section>
 </div>
 <div class="feed">
@@ -989,6 +993,20 @@ async function renderMap(load){
   MAPS.ms=Math.round((performance.now()-tA)*10)/10;MAPS.kb=Math.round(JSON.stringify([NLP,BEP,LUP,WATP]).length/102.4)/10;const mA=$("meta");if(mA)mA.textContent="Bike Messenger · tekenen "+MAPS.ms+" ms · 0 externe aanvragen · kaartdata "+MAPS.kb+" KB (zit in de pagina)";
   mapList();const n=MAPS.rows.length,has=me&&MAPS.rows.some(r=>r.name===me);
   $("mapcap").innerHTML=!MAPS.ok&&load!==undefined&&window.__mapLoad&&MAPS.t?"De kaart kon niet worden geladen. Probeer het later opnieuw.":(n?`${n} ${n===1?"renner staat":"renners staan"} op de kaart. Beweeg over een stip voor de naam.`:"Nog niemand op de kaart.")+(me&&!has?` <button type="button" id="mapgo">Zet jouw postcode in Mijn profiel</button>`:"")}
+/* Bike Messenger Code: spelregels. Aanvullen = een item toevoegen in BMCODE. **tekst** wordt vet. */
+const BMCODE=[
+{n:"1",t:"Bike-Messenger",r:[]},
+{n:"2",t:"De route",r:[]},
+{n:"3",t:"Aanmelden",r:[]},
+{n:"4",t:"Overdracht",r:[
+["4.1","Een overdracht is pas officieel als er **een duo-foto met de tas** is gemaakt en hier in het clubhuis is geplaatst. Geen foto, geen overdracht. Zo simpel is het."],
+["4.2","Een houder van de tas heeft **maximaal 7 dagen om de tas over te dragen**. Hiervoor loopt een **count-down klok** in de BED-app. Die start op het moment dat de **overdracht is bevestigd** in de BED-app door de ontvangende renner."],
+["4.3","De tas wordt altijd **persoonlijk** overgedragen. We sturen de tas dus niet per post, pakketdienst of via een nietsvermoedende wielermaat."],
+["4.4","Een Bike Messenger is **creatief** in het vinden van een overdrachtsplek. Een parkeerplaats mag, maar een koffietentje, dorpsplein of bijzondere plek is natuurlijk veel leuker."]
+]}
+];
+const bmCode=()=>{const s=$("bmcode"),b=$("bmcodeb");if(!s||!b)return;const f=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>|</i>${esc(k.t)}</p>${k.r.length?"":`<p class="bkp">Wordt aangevuld.</p>`}${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>|</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
 const mapList=()=>{const s=$("mapl");if(!s)return;const demo=document.documentElement.classList.contains("nobeat"),me=window.__me,rows=demo?[]:MAPS.rows.slice();
   s.hidden=!rows.length;if(!rows.length)return;
   rows.sort((a,b)=>(a.sinds&&b.sinds?(a.sinds<b.sinds?1:a.sinds>b.sinds?-1:0):a.sinds?-1:b.sinds?1:0)||a.name.localeCompare(b.name,"nl"));
