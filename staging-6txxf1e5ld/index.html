@@ -518,7 +518,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 
 /* Lijst met aangemelde renners onder de kaart: compact, nieuwste bovenaan */
 .bmcode[hidden]{display:none}.nobeat .kaart .bmcode{display:none}.bmcode h2{margin:0 0 12px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase}.bmcode h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}
-.bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:#d93a2b;font-weight:900;margin:0 .35em 0 .3em}
+.bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:var(--dt);letter-spacing:-.1em;font-weight:900;margin:0 .4em 0 .3em}
 .bmcode .bkr{margin:0 0 12px;font-size:14.5px;line-height:1.5}.bmcode .bkr:last-child{margin-bottom:0}.bmcode .bkr>b:first-child{font-weight:900}.bmcode .bkp{margin:0;color:var(--mute);font-size:14px;font-style:italic}
 .mapl[hidden]{display:none}.mapl h2{margin:0 0 2px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em}.mapl h2 span{font-weight:700;font-style:normal;color:var(--mute);font-size:14px}
 .mapl .mapn{margin:0 0 10px;color:var(--mute);font-size:13px;font-weight:600}.mapl h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}.mapl .mapfn{margin:10px 0 0;font-weight:500}
@@ -1004,7 +1004,7 @@ const BMCODE=[
 ]}
 ];
 const bmCode=()=>{const s=$("bmcode"),b=$("bmcodeb");if(!s||!b)return;const f=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-  b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>|</i>${esc(k.t)}</p>${k.r.length?"":`<p class="bkp">Wordt aangevuld.</p>`}${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>|</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
+  b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>||</i>${esc(k.t)}</p>${k.r.length?"":`<p class="bkp">Wordt aangevuld.</p>`}${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>||</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
 const mapList=()=>{const s=$("mapl");if(!s)return;const demo=document.documentElement.classList.contains("nobeat"),me=window.__me,rows=demo?[]:MAPS.rows.slice();
   s.hidden=!rows.length;if(!rows.length)return;
   rows.sort((a,b)=>(a.sinds&&b.sinds?(a.sinds<b.sinds?1:a.sinds>b.sinds?-1:0):a.sinds?-1:b.sinds?1:0)||a.name.localeCompare(b.name,"nl"));
