@@ -518,8 +518,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 
 /* Lijst met aangemelde renners onder de kaart: compact, nieuwste bovenaan */
 .bmcode[hidden]{display:none}.nobeat .kaart .bmcode{display:none}.bmcode h2{margin:0 0 12px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase}.bmcode h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}
-.bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:var(--dt);font-weight:900;margin:0 .35em 0 .3em}
-.bmcode .bkr{margin:0 0 12px;font-size:14.5px;line-height:1.5}.bmcode .bkr:last-child{margin-bottom:0}.bmcode .bkr>b:first-child{font-weight:900}
+.bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:#d93a2b;font-weight:900;margin:0 .35em 0 .3em}
+.bmcode .bkr{margin:0 0 12px;font-size:14.5px;line-height:1.5}.bmcode .bkr:last-child{margin-bottom:0}.bmcode .bkr>b:first-child{font-weight:900}.bmcode .bkp{margin:0;color:var(--mute);font-size:14px;font-style:italic}
 .mapl[hidden]{display:none}.mapl h2{margin:0 0 2px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em}.mapl h2 span{font-weight:700;font-style:normal;color:var(--mute);font-size:14px}
 .mapl .mapn{margin:0 0 10px;color:var(--mute);font-size:13px;font-weight:600}.mapl h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}.mapl .mapfn{margin:10px 0 0;font-weight:500}
 .mapl ol{list-style:none;margin:0;padding:0;columns:230px;column-gap:28px;column-rule:1.5px solid var(--mute)}
@@ -993,15 +993,18 @@ async function renderMap(load){
   $("mapcap").innerHTML=!MAPS.ok&&load!==undefined&&window.__mapLoad&&MAPS.t?"De kaart kon niet worden geladen. Probeer het later opnieuw.":(n?`${n} ${n===1?"renner staat":"renners staan"} op de kaart. Beweeg over een stip voor de naam.`:"Nog niemand op de kaart.")+(me&&!has?` <button type="button" id="mapgo">Zet jouw postcode in Mijn profiel</button>`:"")}
 /* Bike Messenger Code: spelregels. Aanvullen = een item toevoegen in BMCODE. **tekst** wordt vet. */
 const BMCODE=[
-{n:"1",t:"Overdracht",r:[
-["1.1","Een overdracht is pas officieel als er **een duo-foto met de tas** is gemaakt en hier in het clubhuis is geplaatst. Geen foto, geen overdracht. Zo simpel is het."],
-["1.2","Een houder van de tas heeft **maximaal 7 dagen om de tas over te dragen**. Hiervoor loopt een **count-down klok** in de BED-app. Die start op het moment dat de **overdracht is bevestigd** in de BED-app door de ontvangende renner."],
-["1.3","De tas wordt altijd **persoonlijk** overgedragen. We sturen de tas dus niet per post, pakketdienst of via een nietsvermoedende wielermaat."],
-["1.4","Een Bike Messenger is **creatief** in het vinden van een overdrachtsplek. Een parkeerplaats mag, maar een koffietentje, dorpsplein of bijzondere plek is natuurlijk veel leuker."]
+{n:"1",t:"Bike-Messenger",r:[]},
+{n:"2",t:"De route",r:[]},
+{n:"3",t:"Aanmelden",r:[]},
+{n:"4",t:"Overdracht",r:[
+["4.1","Een overdracht is pas officieel als er **een duo-foto met de tas** is gemaakt en hier in het clubhuis is geplaatst. Geen foto, geen overdracht. Zo simpel is het."],
+["4.2","Een houder van de tas heeft **maximaal 7 dagen om de tas over te dragen**. Hiervoor loopt een **count-down klok** in de BED-app. Die start op het moment dat de **overdracht is bevestigd** in de BED-app door de ontvangende renner."],
+["4.3","De tas wordt altijd **persoonlijk** overgedragen. We sturen de tas dus niet per post, pakketdienst of via een nietsvermoedende wielermaat."],
+["4.4","Een Bike Messenger is **creatief** in het vinden van een overdrachtsplek. Een parkeerplaats mag, maar een koffietentje, dorpsplein of bijzondere plek is natuurlijk veel leuker."]
 ]}
 ];
 const bmCode=()=>{const s=$("bmcode"),b=$("bmcodeb");if(!s||!b)return;const f=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-  b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>|</i>${esc(k.t)}</p>${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>|</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
+  b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>|</i>${esc(k.t)}</p>${k.r.length?"":`<p class="bkp">Wordt aangevuld.</p>`}${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>|</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
 const mapList=()=>{const s=$("mapl");if(!s)return;const demo=document.documentElement.classList.contains("nobeat"),me=window.__me,rows=demo?[]:MAPS.rows.slice();
   s.hidden=!rows.length;if(!rows.length)return;
   rows.sort((a,b)=>(a.sinds&&b.sinds?(a.sinds<b.sinds?1:a.sinds>b.sinds?-1:0):a.sinds?-1:b.sinds?1:0)||a.name.localeCompare(b.name,"nl"));
