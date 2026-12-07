@@ -276,6 +276,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 /* December: de BEATS Feed-kop is een dagelijks groeiende story. Kop altijd donker (zoals dark mode), sneeuw stapelt op tot het eind van de maand. */
 .feed .tb.xmas{position:relative;overflow:hidden;--card:#122022;--ink:#e8f1f1;--mute:#8aa3a6;--line:#223a3d;--dt:#5cc0b8;--tq:#3a9d97;--lt:#1f4a47;--hl:#16302f;--mint:#17383a;--sh:0 10px 30px rgba(0,0,0,.35);--k1:#A6EBE0;--k2:#2E9484;--k3:#F0574A;--o1:.9;--o2:.9;--o3:.9;--sd:12px;background:linear-gradient(180deg,#0a1214 0,#122022 70%);color:var(--ink)}
 .feed .tb.xmas>*:not(.snw){position:relative;z-index:1}
+@media(min-width:701px){.feed .tb.xmas{margin-left:4px;margin-right:4px;min-height:200px}}
 .snw{--sf:#fff;position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
 .snw .sf{position:absolute;top:-12px;border-radius:50%;background:var(--sf);opacity:.85;animation:snf var(--d) linear var(--l) infinite;will-change:transform}
 @keyframes snf{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--x),95px,0)}100%{transform:translate3d(0,190px,0)}}
@@ -647,7 +648,7 @@ function STAR(dag){var dd=+dag.slice(8),g=Math.min(1,Math.max(0,(dd-1)/23)),L=3+
 var rays="";for(var i=0;i<6;i++){var l=L*K[i];rays+='<path d="M0 '+(-w)+'L'+l.toFixed(1)+' 0L0 '+w+'Z" transform="rotate('+A[i]+')" fill="url(#'+id+')" opacity="'+(.55+.45*g).toFixed(2)+'"/>'}
 return '<svg class="kst" viewBox="-50 -50 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e1"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><radialGradient id="kc"><stop offset="0" stop-color="#fffdf2" stop-opacity="'+gl.toFixed(2)+'"/><stop offset=".4" stop-color="#ffe7a0" stop-opacity="'+(gl*.45).toFixed(2)+'"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient></defs><circle r="'+(6+16*g).toFixed(1)+'" fill="url(#kc)"/>'+rays+'<circle r="'+c.toFixed(1)+'" fill="#fffdf2"/></svg>'}
 var STORY=[{d:"2026-12-05",h:TREE},{d:"2026-12-05",top:1,h:STAR}];var sc="",sc2="";STORY.forEach(function(e){if(e.d<=dag){var v=typeof e.h==="function"?e.h(dag):e.h;if(e.top)sc2+=v;else sc+=v}});
-w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="scn2">'+sc2+'</div>';h.appendChild(w);function fit(){h.style.setProperty("--th",Math.max(40,Math.min(84,h.offsetHeight-52))+"px")}fit();addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(h)})();</script>
+w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="scn2">'+sc2+'</div>';h.appendChild(w);function fit(){h.style.setProperty("--th",Math.max(40,Math.min(matchMedia("(min-width:701px)").matches?150:84,h.offsetHeight-52))+"px")}fit();addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(h)})();</script>
   <div id="feedl"></div>
   <button class="fm" id="feedmore" hidden>Toon eerdere BEATS</button>
 </div>
