@@ -1041,14 +1041,15 @@ function render(){const s=$("tas"),b=$("tasb");if(!s||!b||!ST)return;const x=ST;
     h+='<div class="tsbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p class="tsmut">'+x.gehad+" van de "+x.totaal+" renners hebben de tas gehad</p>";
     if(x.status==="bezig"){
       if(x.ik_holder&&x.volgende)h+='<div class="tsx">Jij hebt de tas. Breng hem naar <b>'+E(x.volgende.naam)+'</b> in '+E(x.volgende.plaats)+'.<p class="tsmut">Ongeveer '+Math.round(x.volgende.km)+' km fietsen · nog '+x.volgende.rest+' '+(x.volgende.rest===1?"renner":"renners")+' te gaan, jij meegeteld. Hoe jullie elkaar vinden en afspreken, zoek je zelf uit.</p></div>';
-      else if(x.ik)h+='<div class="tsx">Heeft de houder de tas aan jou overgedragen? Meld het hier. Kun je niet, bijvoorbeeld door vakantie? Speel dan een wildcard uit.<div class="tsbtns"><button type="button" data-a="ontv">Ik heb de tas</button><button type="button" class="alt" data-a="wc">Wildcard ('+x.wildcards_over+' over)</button></div></div>'}}
+      else if(x.volgende&&!x.ik_volgende)h+='<div class="tsx">De tas gaat daarna naar <b>'+E(x.volgende.naam)+'</b> in '+E(x.volgende.plaats)+'.<p class="tsmut">Ongeveer '+Math.round(x.volgende.km)+' km fietsen.</p></div>';
+      if(x.ik_volgende)h+='<div class="tsx">De tas komt naar jou! Heeft de houder hem aan jou overgedragen? Meld het hier. Kun je niet, bijvoorbeeld door vakantie? Speel dan een wildcard uit.<div class="tsbtns"><button type="button" data-a="ontv">Ik heb de tas</button><button type="button" class="alt" data-a="wc">Wildcard ('+x.wildcards_over+' over)</button></div></div>'}}
   if(x.log&&x.log.length){h+="<h3>Logboek</h3><ul class=\"tslog\">"+x.log.map(r=>r.soort==="wildcard"?'<li><b>'+E(r.naar)+' speelde een wildcard</b><span>'+E(dt(r.op))+'</span></li>':'<li><b>'+E(r.van)+" → "+E(r.naar)+'</b><span>'+Math.round(r.km)+" km · "+fm(r.duur_min)+'</span></li>').join("")+"</ul>";
     if(x.gem_min!=null)h+='<p class="tsmut" style="margin-top:8px">Gemiddeld '+fm(x.gem_min)+" per overdracht · snelste "+fm(x.snelst_min)+"</p>"}
   if(stg&&window.__isAdmin&&x.status!=="wacht")h+='<div class="tsbtns"><button type="button" class="alt" data-a="reset">Reset (alleen test)</button></div>';
   b.innerHTML=h;s.hidden=false}
 window.tasLoad=async function(){const s=$("tas");if(!s||!window.__tasRpc)return;if(document.documentElement.classList.contains("nobeat")){s.hidden=true;return}
   try{const r=await window.__tasRpc("tas_status");if(r.error)throw r.error;ST=r.data;render()}catch(e){s.hidden=true}};
-const ERR={"niet aan de beurt":"De app ziet jou nog niet als volgende ontvanger. De houder neemt contact met je op als jij aan de beurt bent.","geen wildcards meer":"Je hebt geen wildcards meer.","laatste renner":"Je bent de laatste renner, een wildcard kan nu niet meer."};
+const ERR={"niet aan de beurt":"De tas gaat niet naar jou, de app ziet jou niet als volgende ontvanger.","geen wildcards meer":"Je hebt geen wildcards meer.","laatste renner":"Je bent de laatste renner, een wildcard kan nu niet meer."};
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#tasb button[data-a]");if(!b||busy)return;const a=b.dataset.a;
   if(!b.dataset.sure){b.dataset.sure="1";b.dataset.t=b.textContent;b.textContent="Zeker weten? Tik nogmaals";setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.t}},4000);return}
   const fn={start:"tas_start",ontv:"tas_ontvangen",wc:"tas_wildcard",reset:"tas_reset"}[a];busy=true;b.disabled=true;msg("");
