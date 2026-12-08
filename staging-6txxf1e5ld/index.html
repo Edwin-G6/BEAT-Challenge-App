@@ -522,6 +522,13 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .bmcode[hidden]{display:none}.nobeat .kaart .bmcode{display:none}.bmcode h2{margin:0 0 12px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase}.bmcode h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}
 .bmcode .bk{margin:0 0 18px}.bmcode .bk:last-child{margin-bottom:0}.bmcode .bkh{margin:0 0 10px;display:block;padding:8px 14px;border:2px solid #2a7a74;border-radius:10px;background:#2a7a74;color:#fff;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.bmcode .bkh i,.bmcode .bkr i{font-style:normal;color:var(--dt);font-weight:900;margin:0 .35em 0 .3em}
 .bmcode .bkr{margin:0 0 12px;font-size:14.5px;line-height:1.5}.bmcode .bkr:last-child{margin-bottom:0}.bmcode .bkr>b:first-child{font-weight:900}.bmcode .bkh i{color:#fff}@media(min-width:700px){.bmcode #bmcodeb{display:grid;grid-template-columns:max-content minmax(0,1fr)}.bmcode .bk{display:grid;grid-template-columns:subgrid;grid-column:1/-1}.bmcode .bk>*{grid-column:1/-1}.bmcode .bk>.bkh{grid-column:1;padding:7px 28px 7px 14px}}.bmcode .bkp{margin:0;color:var(--mute);font-size:14px;font-style:italic}
+#tas[hidden]{display:none}.nobeat .kaart #tas{display:none}#tas h2{margin:0 0 12px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase}#tas h2 .gr{font-size:inherit;color:var(--dt)}
+#tas .tsn{margin:0 0 10px;font-size:14.5px;line-height:1.5}#tas .tsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 4px}#tas .tsh small{color:var(--mute);font:700 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}#tas .tsh b{font-size:21px;font-weight:900}#tas .tsh span{color:var(--mute);font-weight:600}
+#tas .tsbar{height:10px;border-radius:99px;background:var(--lt);overflow:hidden;margin:12px 0 4px}#tas .tsbar i{display:block;height:100%;background:var(--dt);border-radius:99px}#tas .tsmut{color:var(--mute);font-size:13px;font-weight:600;margin:0}
+#tas .tsx{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--hl);border:1.5px solid var(--dt);font-size:15px;line-height:1.5}#tas .tsx b{font-weight:900}#tas .tsx .tsmut{margin-top:6px}
+#tas .tsbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#tas .tsbtns button{font:inherit;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;border:2px solid #2a7a74;background:#2a7a74;color:#fff;cursor:pointer}#tas .tsbtns button.alt{background:transparent;color:var(--ink)}#tas .tsbtns button:disabled{opacity:.5}
+#tas .tsm{min-height:18px;margin:8px 0 0;font-size:13px;font-weight:700;color:var(--mute)}#tas .tsm.bad{color:#c0392b}
+#tas h3{margin:18px 0 4px;font:700 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}#tas .tslog{list-style:none;margin:0;padding:0}#tas .tslog li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}#tas .tslog li b{font-weight:800}#tas .tslog li span{color:var(--mute);font-size:13px;white-space:nowrap}
 .mapl[hidden]{display:none}.mapl h2{margin:0 0 2px;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-.02em}.mapl h2 span{font-weight:700;font-style:normal;color:var(--mute);font-size:14px}
 .mapl .mapn{margin:0 0 10px;color:var(--mute);font-size:13px;font-weight:600}.mapl h2 .gr{font-size:inherit;font-weight:900;font-style:italic;color:var(--dt)}.mapl .mapfn{margin:10px 0 0;font-weight:500}
 .mapl ol{list-style:none;margin:0;padding:0;columns:230px;column-gap:28px;column-rule:1.5px solid var(--mute)}
@@ -632,6 +639,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
   <section class="card tb"><div class="mbadge">★ Members only · BEAT-leden</div><h1>BED <em>Bike Messenger</em></h1><p class="sub" style="margin:6px 0 0">Lukt het ons om één BEAT-tas door het hele BEAT peloton te laten reizen? Van renner naar renner? Doe je mee? Zet jezelf dan op de kaart door je postcode in te geven bij ‘Mijn profiel’ (vind je in het menu).</p></section>
   <section class="kaartlock" id="klock"></section>
   <section class="card mapc"><div class="bmc" id="bmc"><div class="bmcl">De bike messenger begint over</div><div class="bmcn" id="bmcn" aria-live="off"><span><b id="bmd">--</b><small>dagen</small></span><span><b id="bmh">--</b><small>uur</small></span><span><b id="bmm">--</b><small>min</small></span><span><b id="bms">--</b><small>sec</small></span></div><div class="bmcs">Start: 1 januari 2027, 0.00 uur</div><div class="bmct">De tas is nu bij: <b>Edwin-6</b></div><div class="bmct">De tas gaat naar renner: <b>1 jan bekend</b></div></div><div id="mapw"></div><div class="mapcap" id="mapcap"></div><div class="meting" id="meta"></div></section>
+  <section class="card" id="tas" hidden aria-labelledby="tas-h"><h2 id="tas-h">De <span class="gr">tas</span></h2><div id="tasb"></div><div class="tsm" id="tasm" role="status"></div></section>
   <section class="card bmcode" id="bmcode" hidden aria-labelledby="bmcode-h"><h2 id="bmcode-h">Bike Messenger <span class="gr">Code</span></h2><div id="bmcodeb"></div></section>
   <section class="card mapl" id="mapl" hidden aria-labelledby="mapl-h"><h2 id="mapl-h">Aangemelde <span class="gr">renners</span> <span id="mapln"></span></h2><p class="mapn" id="maplsub">Renners in volgorde van aanmelding, meest recente aanmeldingen eerst.</p><ol id="maplist"></ol><p class="mapn mapfn">Plaatsnaam o.b.v. wat het systeem ervan heeft gemaakt. Klopt de plaats niet precies? Laat het dan even weten in Het Online Clubhuis, in de Every Day space.</p></section>
 </div>
@@ -778,6 +786,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
           <div class="en">Vul je postcode in en je staat met een stip op de kaart. We bewaren alleen de vier cijfers en de plaats, geen adres. Andere ingelogde renners zien je rennersnaam met die plaats.</div>
           <div class="prow"><select id="p-land" aria-label="Land"><option value="NL">Nederland</option><option value="BE">België</option><option value="LU">Luxemburg</option></select><input id="p-pc" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="Postcode" aria-label="Postcode"><button type="button" id="p-pcs">Opslaan</button></div>
           <div class="en" id="p-pcm"></div><button type="button" class="dk" id="p-pcd" hidden>Haal mij van de kaart</button>
+          <div class="ptv" id="p-tvw" hidden><label for="p-tv">Voorkeursafstand voor de tas (enkele reis)</label><select id="p-tv"><option value="1">25-50 km</option><option value="2">51-100 km</option><option value="3">Meer dan 100 km</option></select><div class="en" id="p-tvm">Als jij de tas moet overdragen zoekt de app zo veel mogelijk een renner op deze afstand. Standaard staat dit op 25-50 km.</div></div>
         </div>
       </div></details>
     </div>
@@ -991,7 +1000,7 @@ async function renderMap(load){
   w.innerHTML=`<svg viewBox="0 0 460 650" role="img" aria-label="Kaart van Nederland, België en Luxemburg met de renners van de club"><polygon class="lu" points="${pts(LUP)}"/>${BEP.map(q=>`<polygon class="be" points="${pts(q)}"/>`).join("")}${BEP.map(q=>`<polygon class="be2" points="${pts(q)}"/>`).join("")}${NLP.map(q=>`<polygon class="nl" points="${pts(q)}"/>`).join("")}${WATP.map(q=>`<polygon class="wt" points="${pts(q)}"/>`).join("")}`+dots.map(d=>demo?`<circle class="dot" cx="${d.x}" cy="${d.y}" r="7" aria-hidden="true"/>`:`<circle class="dot${d.me?" me":""}${d.r.name==="Edwin-6"?" tas":""}" cx="${d.x}" cy="${d.y}" r="7" tabindex="0" role="button" aria-label="${esc(d.r.name)}" data-n="${esc(d.r.name)}"/>`).join("")+tips+`</svg>`+(demo?"":`<div class="mz" role="group" aria-label="Zoomen op de kaart"><button type="button" class="mzin" aria-label="Inzoomen" title="Inzoomen">+</button><button type="button" class="mzout" aria-label="Uitzoomen" title="Uitzoomen">&minus;</button><button type="button" class="mzreset" aria-label="Terug naar de hele kaart" title="Terug naar de hele kaart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>`);
   if(demo){MZ.z=1;MZ.x=0;MZ.y=0}else mapWire(w);mapApply();
   MAPS.ms=Math.round((performance.now()-tA)*10)/10;MAPS.kb=Math.round(JSON.stringify([NLP,BEP,LUP,WATP]).length/102.4)/10;const mA=$("meta");if(mA)mA.textContent="Bike Messenger · tekenen "+MAPS.ms+" ms · 0 externe aanvragen · kaartdata "+MAPS.kb+" KB (zit in de pagina)";
-  mapList();const n=MAPS.rows.length,has=me&&MAPS.rows.some(r=>r.name===me);
+  mapList();if(window.tasLoad)window.tasLoad();const n=MAPS.rows.length,has=me&&MAPS.rows.some(r=>r.name===me);
   $("mapcap").innerHTML=!MAPS.ok&&load!==undefined&&window.__mapLoad&&MAPS.t?"De kaart kon niet worden geladen. Probeer het later opnieuw.":(n?`${n} ${n===1?"renner staat":"renners staan"} op de kaart. Beweeg over een stip voor de naam.`:"Nog niemand op de kaart.")+(me&&!has?` <button type="button" id="mapgo">Zet jouw postcode in Mijn profiel</button>`:"")}
 /* Bike Messenger Code: spelregels. Aanvullen = een item toevoegen in BMCODE. **tekst** wordt vet. */
 const BMCODE=[
@@ -1015,6 +1024,37 @@ const BMCODE=[
 ];
 const bmCode=()=>{const s=$("bmcode"),b=$("bmcodeb");if(!s||!b)return;const f=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
   b.innerHTML=BMCODE.map(k=>`<div class="bk"><p class="bkh">${esc(k.n)}<i>|</i>${esc(k.t)}</p>${k.r.length?"":`<p class="bkp">Wordt aangevuld.</p>`}${k.r.map(x=>`<p class="bkr"><b>${esc(x[0])}</b><i>|</i>${f(x[1])}</p>`).join("")}</div>`).join("");s.hidden=!BMCODE.length};bmCode();
+/* De tas: status, kiezen wie hem krijgt gebeurt in de database (tas_*). De app toont alleen wat de renner mag zien. */
+(function(){const $=id=>document.getElementById(id),E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fm=m=>{if(m==null)return"";m=Math.round(m);const d=Math.floor(m/1440),u=Math.floor(m%1440/60),mi=m%60;return d?d+" d "+u+" u":u?u+" u "+mi+" min":mi+" min"};
+const dt=iso=>new Date(iso).toLocaleDateString("nl-NL",{day:"numeric",month:"long",timeZone:"Europe/Amsterdam"});
+const stg=location.pathname.indexOf("staging-")>-1,START=Date.parse("2026-12-31T23:00:00Z");let ST=null,busy=false;
+const msg=(t,bad)=>{const m=$("tasm");if(m){m.textContent=t||"";m.className="tsm"+(bad?" bad":"")}};
+function render(){const s=$("tas"),b=$("tasb");if(!s||!b||!ST)return;const x=ST;let h="";
+  if(x.status==="wacht"){h+='<p class="tsn">De tas gaat op 1 januari op reis. Doe mee door je postcode in te vullen in Mijn profiel. Hoe de tas gaat, lees je in de Bike Messenger Code.</p>';
+    if(window.__isAdmin&&(stg||Date.now()>=START))h+='<div class="tsbtns"><button type="button" data-a="start">Start de tas bij mij</button></div>'}
+  else{const pct=x.totaal?Math.min(100,Math.round(x.gehad/x.totaal*100)):0;
+    if(x.status==="klaar"){h+='<p class="tsh"><b>De tas is rond!</b></p><p class="tsn">Alle renners hebben de tas gehad en hij is terug bij '+E(x.start)+'. Samen <b>'+Math.round(x.km_totaal)+' km</b> met de tas.</p>'}
+    else{h+='<div class="tsh"><small>De tas is nu bij</small><b>'+E(x.holder)+'</b><span>'+E(x.holder_plaats||"")+'</span></div>';
+      const left=x.deadline?Date.parse(x.deadline)-Date.now():0;
+      h+='<p class="tsmut">Sinds '+E(dt(x.sinds))+" · "+(left>0?"nog "+(left>=3600000?fm(left/60000):Math.max(1,Math.round(left/60000))+" min")+" van de 7 dagen":"de 7 dagen zijn voorbij")+'</p>'}
+    h+='<div class="tsbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p class="tsmut">'+x.gehad+" van de "+x.totaal+" renners hebben de tas gehad</p>";
+    if(x.status==="bezig"){
+      if(x.ik_holder&&x.volgende)h+='<div class="tsx">Jij hebt de tas. Breng hem naar <b>'+E(x.volgende.naam)+'</b> in '+E(x.volgende.plaats)+'.<p class="tsmut">Ongeveer '+Math.round(x.volgende.km)+' km fietsen · nog '+x.volgende.rest+' '+(x.volgende.rest===1?"renner":"renners")+' te gaan, jij meegeteld. Hoe jullie elkaar vinden en afspreken, zoek je zelf uit.</p></div>';
+      else if(x.ik)h+='<div class="tsx">Heeft de houder de tas aan jou overgedragen? Meld het hier. Kun je niet, bijvoorbeeld door vakantie? Speel dan een wildcard uit.<div class="tsbtns"><button type="button" data-a="ontv">Ik heb de tas</button><button type="button" class="alt" data-a="wc">Wildcard ('+x.wildcards_over+' over)</button></div></div>'}}
+  if(x.log&&x.log.length){h+="<h3>Logboek</h3><ul class=\"tslog\">"+x.log.map(r=>r.soort==="wildcard"?'<li><b>'+E(r.naar)+' speelde een wildcard</b><span>'+E(dt(r.op))+'</span></li>':'<li><b>'+E(r.van)+" → "+E(r.naar)+'</b><span>'+Math.round(r.km)+" km · "+fm(r.duur_min)+'</span></li>').join("")+"</ul>";
+    if(x.gem_min!=null)h+='<p class="tsmut" style="margin-top:8px">Gemiddeld '+fm(x.gem_min)+" per overdracht · snelste "+fm(x.snelst_min)+"</p>"}
+  if(stg&&window.__isAdmin&&x.status!=="wacht")h+='<div class="tsbtns"><button type="button" class="alt" data-a="reset">Reset (alleen test)</button></div>';
+  b.innerHTML=h;s.hidden=false}
+window.tasLoad=async function(){const s=$("tas");if(!s||!window.__tasRpc)return;if(document.documentElement.classList.contains("nobeat")){s.hidden=true;return}
+  try{const r=await window.__tasRpc("tas_status");if(r.error)throw r.error;ST=r.data;render()}catch(e){s.hidden=true}};
+const ERR={"niet aan de beurt":"De app ziet jou nog niet als volgende ontvanger. De houder neemt contact met je op als jij aan de beurt bent.","geen wildcards meer":"Je hebt geen wildcards meer.","laatste renner":"Je bent de laatste renner, een wildcard kan nu niet meer."};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#tasb button[data-a]");if(!b||busy)return;const a=b.dataset.a;
+  if(!b.dataset.sure){b.dataset.sure="1";b.dataset.t=b.textContent;b.textContent="Zeker weten? Tik nogmaals";setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.t}},4000);return}
+  const fn={start:"tas_start",ontv:"tas_ontvangen",wc:"tas_wildcard",reset:"tas_reset"}[a];busy=true;b.disabled=true;msg("");
+  try{const r=await window.__tasRpc(fn);if(r.error)throw r.error;await window.tasLoad();msg(a==="ontv"?"Gelukt! Jij hebt de tas. Kijk waar hij heen moet.":a==="wc"?"Wildcard ingezet. De app wijst een andere renner aan.":a==="start"?"De tas is gestart.":"Teruggezet.")}
+  catch(er){const t=String(er&&er.message||"");const k=Object.keys(ERR).find(q=>t.indexOf(q)>-1);msg(k?ERR[k]:"Dat is niet gelukt. Probeer het later opnieuw.",true);b.disabled=false;b.textContent=b.dataset.t||b.textContent;delete b.dataset.sure}
+  busy=false})})();
 const mapList=()=>{const s=$("mapl");if(!s)return;const demo=document.documentElement.classList.contains("nobeat"),me=window.__me,rows=demo?[]:MAPS.rows.slice();
   s.hidden=!rows.length;if(!rows.length)return;
   rows.sort((a,b)=>(a.sinds&&b.sinds?(a.sinds<b.sinds?1:a.sinds>b.sinds?-1:0):a.sinds?-1:b.sinds?1:0)||a.name.localeCompare(b.name,"nl"));
@@ -1590,14 +1630,14 @@ async function startSupabase(){
     P("p-who").innerHTML=rd?esc(rd.first_name+" "+rd.last_name):"<small>"+esc((u.email||"").toLowerCase())+"</small>";
     {const bn=String(rd&&rd.bib||"");P("p-bib").hidden=!bn;const be=P("p-bibn");be.textContent=bn;be.style.fontSize=(bn.length>4?21:bn.length>3?25:30)+"px"}
     P("p-em").textContent=(u.email||"").toLowerCase();P("p-bib").querySelector(".fbib").classList.toggle("nm",!isM);P("p-d1").open=false;P("p-d2").open=false;
-    P("p-sec").hidden=!myBib;P("p-only").hidden=isBeat();P("p-pmap").classList.toggle("lock",!isBeat());["p-land","p-pc","p-pcs","p-pcd"].forEach(i=>P(i).disabled=!isBeat());P("p-msg").textContent="";P("p-msg").style.color="";
+    P("p-sec").hidden=!myBib;P("p-only").hidden=isBeat();P("p-pmap").classList.toggle("lock",!isBeat());["p-land","p-pc","p-pcs","p-pcd","p-tv"].forEach(i=>P(i).disabled=!isBeat());P("p-msg").textContent="";P("p-msg").style.color="";
     if(myBib){
       P("p-link").textContent="";P("p-pub").disabled=true;
       try{const r=await sb.from("riders").select("page_public,page_code,postcode,plaats,land").eq("email",(u.email||"").toLowerCase()).maybeSingle();P("p-pub").checked=r.data?r.data.page_public!==false:true;ps();pcShow(r.data);
         if(r.data&&r.data.page_code){const url="renner.html?r="+encodeURIComponent(r.data.page_code);P("p-link").innerHTML='<a class="pgo" href="'+url+'"><span aria-hidden="true">🚴</span>Naar jouw Rennerskaart</a>'}}catch(e){P("p-pub").checked=true}
       P("p-pub").disabled=false;
     }
-    P("pdlg").showModal();P("p-close").focus();
+    if(window.__tvLoad)window.__tvLoad();P("pdlg").showModal();P("p-close").focus();
   };
   const pcShow=d=>{P("p-pc").value=d&&d.postcode||"";P("p-land").value=d&&d.land||"NL";P("p-pcd").hidden=!(d&&d.postcode);P("p-pcm").style.color="";P("p-pcm").textContent=d&&d.postcode?"Op de kaart: "+d.postcode+" "+d.plaats:""};
   const pcSave=async(clear)=>{if(!isBeat())return;const m=P("p-pcm"),bad=t=>{m.style.color="#c0392b";m.textContent=t};
@@ -1619,6 +1659,10 @@ async function startSupabase(){
     catch(e){bad("Opslaan is niet gelukt. Probeer het later opnieuw.")}
     P("p-pcs").disabled=false};
   P("p-pcs").onclick=()=>pcSave(false);P("p-pcd").onclick=()=>pcSave(true);
+  window.__tasRpc=(n,a)=>sb.rpc(n,a);window.__isAdmin=isAdmin;
+  const tvLoad=async()=>{const w=P("p-tvw");w.hidden=true;try{const r=await sb.from("riders").select("tas_voorkeur").eq("email",(u.email||"").toLowerCase()).maybeSingle();if(r.error||!r.data)return;P("p-tv").value=String(r.data.tas_voorkeur||1);w.hidden=false;P("p-tvm").style.color=""}catch(e){}};
+  window.__tvLoad=tvLoad;
+  P("p-tv").onchange=async()=>{const m=P("p-tvm"),v=Number(P("p-tv").value);P("p-tv").disabled=true;try{const r=await sb.rpc("tas_set_voorkeur",{p:v});if(r.error)throw r.error;m.style.color="var(--dt)";m.textContent="Opgeslagen: "+P("p-tv").selectedOptions[0].textContent+"."}catch(e){m.style.color="#c0392b";m.textContent="Opslaan is niet gelukt. Probeer het later opnieuw."}P("p-tv").disabled=!isBeat()};
   window.__mapLoad=async()=>{const r=await sb.rpc("rider_map");if(r.error)throw r.error;return r.data||[]};
   const ps=()=>{const e=P("p-state"),c=P("p-pub").checked;e.hidden=c;e.textContent=c?"":"🔒 Je pagina staat op privé. Anderen zien alleen een melding. Jij kunt hem zelf nog wel bekijken, zolang je bent ingelogd."};
   P("p-pub").onchange=async()=>{
