@@ -647,7 +647,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
   <section class="card tb"><div class="mbadge">★ Members only · BEAT-leden</div><h1>BED <em>Bike Messenger</em></h1><p class="sub" style="margin:6px 0 0">Lukt het ons om één BEAT-tas door het hele BEAT peloton te laten reizen? Van renner naar renner? Doe je mee? Zet jezelf dan op de kaart door je postcode in te geven bij ‘Mijn profiel’ (vind je in het menu).</p></section>
   <section class="kaartlock" id="klock"></section>
   <section class="card" id="tas" hidden aria-labelledby="tas-h"><h2 id="tas-h">De <span class="gr">BEAT TAS</span></h2><div id="tasb"></div><div class="tsm" role="status"></div></section>
-  <section class="card mapc"><div class="bmc" id="bmc"><div class="bmcl">De bike messenger begint over</div><div class="bmcn" id="bmcn" aria-live="off"><span><b id="bmd">--</b><small>dagen</small></span><span><b id="bmh">--</b><small>uur</small></span><span><b id="bmm">--</b><small>min</small></span><span><b id="bms">--</b><small>sec</small></span></div><div class="bmcs">Start: 1 januari 2027, 0.00 uur</div><div class="bmct">De tas is nu bij: <b>Edwin-6</b></div><div class="bmct">De tas gaat naar renner: <b>1 jan bekend</b></div></div><div id="mapw"></div><div class="mapcap" id="mapcap"></div><div class="meting" id="meta"></div></section>
+  <section class="card mapc"><div id="mapw"></div><div class="mapcap" id="mapcap"></div><div class="meting" id="meta"></div></section>
   <section class="card" id="tasl" hidden aria-labelledby="tasl-h"><h2 id="tasl-h">Het Bike Messenger <span class="gr">Logboek</span></h2><div id="taslb"></div><div class="tsm" role="status"></div></section>
   <section class="card bmcode" id="bmcode" hidden aria-labelledby="bmcode-h"><h2 id="bmcode-h">Bike Messenger <span class="gr">Code</span></h2><div id="bmcodeb"></div></section>
   <section class="card mapl" id="mapl" hidden aria-labelledby="mapl-h"><h2 id="mapl-h">Aangemelde <span class="gr">renners</span> <span id="mapln"></span></h2><p class="mapn" id="maplsub">Renners in volgorde van aanmelding, meest recente aanmeldingen eerst.</p><ol id="maplist"></ol><p class="mapn mapfn">Plaatsnaam o.b.v. wat het systeem ervan heeft gemaakt. Klopt de plaats niet precies? Laat het dan even weten in Het Online Clubhuis, in de Every Day space.</p></section>
@@ -1040,6 +1040,7 @@ const dt=iso=>new Date(iso).toLocaleDateString("nl-NL",{day:"numeric",month:"lon
 const stg=location.pathname.indexOf("staging-")>-1,START=Date.parse("2026-12-31T23:00:00Z");let ST=null,busy=false,RT=null,RON=false;
 const msg=(t,bad)=>{document.querySelectorAll("#tas .tsm,#tasl .tsm").forEach(m=>{m.textContent=t||"";m.className="tsm"+(bad?" bad":"")})};
 const cd=()=>{document.querySelectorAll("#tas .tscd[data-dl]").forEach(o=>{const t=Date.parse(o.dataset.dl);if(!t)return;let l=t-Date.now();const p2=n=>String(n).padStart(2,"0");
+    if(l<=0&&o.dataset.start){o.classList.remove("urg","urg2");o.querySelectorAll("b[data-u]").forEach(e=>{e.textContent=e.dataset.u==="d"?"0":"00"});if(o.previousElementSibling)o.previousElementSibling.textContent="De Bike Messenger is begonnen! De tas gaat op reis...";auto();return}
     if(l<=0){if(!o.classList.contains("tscx")){o.classList.add("tscx");o.textContent="Tijd om! De 7 dagen zijn voorbij"}return}
     o.classList.remove("tscx");o.classList.toggle("urg",l<864e5);o.classList.toggle("urg2",l<36e5);
     const q=Math.floor(l/1000),v={d:Math.floor(q/86400),h:p2(Math.floor(q%86400/3600)),m:p2(Math.floor(q%3600/60)),s:p2(q%60)};
@@ -1051,13 +1052,15 @@ window.tasRouteSvg=function(){if(!RON||!RT||!window.__isAdmin||typeof mx!=="func
   return o+"</g>"};
 const redraw=()=>{try{if(window.renderMap)window.renderMap()}catch(e){}};
 const loadRoute=async()=>{const r=await window.__tasRpc("tas_route");if(r.error)throw r.error;RT=r.data};
+const CDB='<span><b data-u="d">--</b><small>dagen</small></span><span><b data-u="h">--</b><small>uur</small></span><span><b data-u="m">--</b><small>min</small></span><span><b data-u="s">--</b><small>sec</small></span>';
+let autoT=0,autoN=0;const auto=async()=>{if(Date.now()-autoT<5000||autoN>=24||!window.__tasRpc)return;autoT=Date.now();autoN++;try{await window.__tasRpc("tas_auto")}catch(e){}if(window.tasLoad)window.tasLoad()};
 function render(){const s=$("tas"),b=$("tasb"),sl=$("tasl"),bl=$("taslb");if(!s||!b||!sl||!bl||!ST)return;const x=ST;let h="",l="";
-  if(x.status==="wacht"){h+='<p class="tsn">De tas gaat op 1 januari op reis. Doe mee door je postcode in te vullen in Mijn profiel. Hoe de tas gaat, lees je in de Bike Messenger Code.</p>';
-    if(window.__isAdmin&&(stg||Date.now()>=START))h+='<div class="tsbtns"><button type="button" data-a="start">Start de tas bij mij</button></div>'}
+  if(x.status==="wacht"){h+='<div class="tscl">De Bike Messenger begint over</div><div class="tscd" data-dl="'+new Date(START).toISOString()+'" data-start="1" role="timer" aria-label="Tijd tot de start van de Bike Messenger">'+CDB+'</div><p class="tsmut">Start: 1 januari 2027, 0.00 uur</p><div class="tsh"><small>De tas is nu bij</small><b>'+(stg?"Edwin-1":"Edwin-6")+'</b></div><div class="tsh"><small>De eerste ontvanger</small><b>wordt bekend op 1 januari</b></div><p class="tsn" style="margin-top:12px">Doe mee door je postcode in te vullen in Mijn profiel. Hoe de tas gaat, lees je in de Bike Messenger Code.</p>';
+    if(window.__isAdmin&&stg)h+='<div class="tsbtns"><button type="button" data-a="start">Start de tas bij mij (test)</button></div>'}
   else{const pct=x.totaal?Math.min(100,Math.round(x.gehad/x.totaal*100)):0;
     if(x.status==="klaar"){h+='<p class="tsh"><b>De tas is rond!</b></p><p class="tsn">Alle renners hebben de tas gehad en hij is terug bij '+E(x.start)+'. Samen <b>'+Math.round(x.km_totaal)+' km</b> met de tas.</p>'}
     else{h+='<div class="tsh"><small>De tas is nu bij</small><b>'+E(x.holder)+'</b><span>'+E(x.holder_plaats||"")+'</span></div>'+(x.volgende?'<div class="tsh"><small>en gaat naar</small><b>'+E(x.volgende.naam)+'</b><span>'+E(x.volgende.plaats||"")+'</span></div>':'');
-      h+='<div class="tscl">Tijd om de tas over te dragen</div><div class="tscd" data-dl="'+E(x.deadline||"")+'" role="timer" aria-label="Resterende tijd van de 7 dagen"><span><b data-u="d">--</b><small>dagen</small></span><span><b data-u="h">--</b><small>uur</small></span><span><b data-u="m">--</b><small>min</small></span><span><b data-u="s">--</b><small>sec</small></span></div><p class="tsmut">De klok loopt sinds '+E(dt(x.sinds))+'. Elke overdracht zet hem terug op 7 dagen.</p>'}
+      h+='<div class="tscl">Tijd om de tas over te dragen</div><div class="tscd" data-dl="'+E(x.deadline||"")+'" role="timer" aria-label="Resterende tijd van de 7 dagen">'+CDB+'</div><p class="tsmut">De klok loopt sinds '+E(dt(x.sinds))+'. Elke overdracht zet hem terug op 7 dagen.</p>'}
     l+='<div class="tsbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p class="tsmut">'+x.gehad+" van de "+x.totaal+" renners hebben de tas gehad</p>";
     if(x.status==="bezig"){
       if(x.ik_holder&&x.volgende)l+='<div class="tsx">Jij hebt de tas. Breng hem naar <b>'+E(x.volgende.naam)+'</b> in '+E(x.volgende.plaats)+'.<p class="tsmut">Ongeveer '+Math.round(x.volgende.km)+' km fietsen · nog '+x.volgende.rest+' '+(x.volgende.rest===1?"renner":"renners")+' te gaan, jij meegeteld. Hoe jullie elkaar vinden en afspreken, zoek je zelf uit.</p></div>';
@@ -1732,12 +1735,7 @@ async function startSupabase(){
 
 try{await startSupabase()}catch(e){console.error("Koppeling met de database mislukt",e);const g=document.getElementById("gate");if(g&&!document.body.classList.contains("in"))g.innerHTML='<div class="gc"><div class="gl">B</div><h1>BEAT <span>Every Day</span></h1><p>Geen verbinding met de database. Ververs de pagina om het opnieuw te proberen.</p></div>'}
 
-(function(){const T=Date.parse("2026-12-31T23:00:00Z"),p=n=>String(n).padStart(2,"0");
-function tick(){const o=document.getElementById("bmcn");if(!o||document.hidden)return;let d=T-Date.now();
- if(d<=0){if(!o.classList.contains("bmcgo")){o.classList.add("bmcgo");o.textContent="De bike messenger is begonnen!"}return}
- d=Math.floor(d/1000);const dd=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60),sec=d%60;
- const set=(i,v)=>{const e=document.getElementById(i);if(e&&e.textContent!==v)e.textContent=v};set("bmd",String(dd));set("bmh",p(h));set("bmm",p(m));set("bms",p(sec))}
-tick();setInterval(tick,1000)})();
+
 </script>
 </body>
 </html>
