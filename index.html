@@ -1324,6 +1324,8 @@ $("feedl").addEventListener("click",e=>{const b=e.target.closest(".bbtn");if(b&&
 try{if(/[?&]admin(=|&|$)/.test(location.search))document.documentElement.classList.add("adm")}catch(e){}
 /* Plausible-gebeurtenissen. Er gaan nooit namen, rugnummers of zoektermen mee. */
 const track=(n,pr)=>{try{if(window.plausible)window.plausible(n,pr?{props:pr}:undefined)}catch(e){}};
+/* Kleurstand (donker of licht) tellen: één keer per tabblad, alleen een telling in Plausible, niet te herleiden naar personen */
+try{if(!sessionStorage.getItem("bedKs")){sessionStorage.setItem("bedKs","1");const th=document.documentElement.getAttribute("data-theme"),dk=th==="dark"||(th!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);setTimeout(()=>track("Kleurstand",{stand:dk?"donker":"licht"}),1500)}}catch(e){}
 let _sq=false;
 const fbErr=e=>{const c=(e&&e.code)||"",m=(e&&e.message)||String(e);
   if(/geannuleerd/i.test(m))return"inloggen geannuleerd";
