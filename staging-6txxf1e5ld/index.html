@@ -944,6 +944,7 @@ items.push({k:"ev",key:"man|20261106a",d:"2026-11-06",ts:new Date("2026-11-06T06
   items.push({k:"ev",key:"man|20261110a",d:"2026-11-10",ts:new Date("2026-11-10T08:35:00").getTime(),tm:false,sex:"m",mood:"zorg",h:"Dinsdag. Nieuwe podcast. Bakkie koffie. En luisteren naar de hoogtepunten van het jaar 👍"});
   items.push({k:"ev",key:"man|20261112a",d:"2026-11-12",ts:new Date("2026-11-12T19:10:00").getTime(),tm:false,sex:"m",mood:"straks",h:"Nieuwe kleurtjes in de grafieken? En een stippellijn? Ja joh, wat jullie willen."});
   items.push({k:"ev",key:"man|20261114a",d:"2026-11-14",ts:new Date("2026-11-14T11:15:00").getTime(),tm:false,sex:"m",mood:"straks",h:"Het is weekend en de zon schijnt buiten, geen excuses! ps check ook even de update in de Bike Messenger tab, we tellen af ⏰"});
+  items.push({k:"ev",key:"man|20261215t",d:"2026-12-15",ts:new Date("2026-12-15T12:00:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"barry",h:"Hee Barry hier, even checken of ik hier tot mijn recht kom!"});
   items.sort((a,b)=>b.ts-a.ts);return {items:items.filter(o=>(o.k==="ev"?o.d:o.r[0])>=FEEDSTART),per,perh};
 }
 function fDate(ds){const t=new Date(ds+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)}
@@ -1146,7 +1147,7 @@ function renderFeed(){
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   feedPaint(el,sh.length?sh.map(o=>{
-    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h):""}<div class="fct">${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7))}</div>`;
+    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig):""}<div class="fct">${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7))}</div>`;
     const r=o.r,rd=new Date(o.ts).toLocaleDateString("sv");
     const k0=r[1]+"|"+r[0],vv=(+r[7]||0)>=1000,cc=r[6]>=100;
     /* Awards staan in de tegel zelf, onder de waarde: Century Crack in de kilometertegel met de meeste km, Vertical Viking in de Bergbaas-tegel */
@@ -1539,7 +1540,7 @@ async function startSupabase(){
   const textOf=(pl,v)=>{let t=BT[pl.id+".text"];if(t==null||t==="")t=pl.def;Object.keys(v||{}).forEach(k=>{t=t.split("{"+k+"}").join(v[k])});return t};
   const RBV={"hof-winnaars":"v","bad-pagina":"m","rb-intro":"m","rb-klassement":"v","rb-uitdagingen":"m","rb-spelregels":"v","rb-jury":"m","rb-privacy":"v","rb-vragen":"m"};
   const botHtml=(id,v)=>{const pl=PL[id],fg=BT[pl.id+".fig"]==="barry"?"barry":"";return '<div class="botrow botv"><div class="bubble"><div class="who">'+esc(BT[pl.id+".name"]||(fg?"Barry":BOT.name))+'</div><p class="say">'+esc(textOf(pl,v))+'</p></div>'+bot(RBV[id]||window.AV,moodOf(pl),BOT.name,fg)+'</div>'};
-  window.__botCard=(sex,mood,html)=>'<div class="botrow botv zb"><div class="bubble"><div class="who">'+esc(BT["bot.bed.name"]||BOT.name)+'</div><p class="say">'+html+'</p></div>'+bot(sex,mood,BOT.name)+'</div>';
+  window.__botCard=(sex,mood,html,fig)=>'<div class="botrow botv zb"><div class="bubble"><div class="who">'+esc(fig==="barry"?"Barry":(BT["bot.bed.name"]||BOT.name))+'</div><p class="say">'+html+'</p></div>'+bot(sex,mood,BOT.name,fig)+'</div>';
   function renderBot(){document.querySelectorAll("#botrow,[data-bot]").forEach(el=>{const id=el.dataset.bot||"bad-pagina";if(!PL[id])return;el.innerHTML=botHtml(id).replace(/^<div class="botrow botv">|<\/div>$/g,"");el.hidden=false})}
   /* Teksten, naam en karakter per plek staan in bot.json naast deze pagina. Ontbreekt het bestand, dan gelden de standaardwaarden hierboven. */
   async function loadBotTexts(){
