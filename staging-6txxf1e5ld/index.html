@@ -1534,11 +1534,11 @@ async function startSupabase(){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const IMGD={strat:[345,440],motiv:[384,439],trots:[376,440],eigen:[281,440],straks:[281,423],zorg:[393,406],ongeduld:[335,421],zelfspot:[318,409]};
   const IMGDV={"trots":[407,426],"strat":[379,442],"eigen":[399,410],"motiv":[399,422],"straks":[379,420],"zorg":[417,410],"zelfspot":[382,405],"ongeduld":[386,401]};
-  const bot=(sex,m,label)=>{const v=sex==="v";return '<img class="bot" src="bot/'+(v?"v/":"")+m+'.webp" width="'+(v?IMGDV:IMGD)[m][0]+'" height="'+(v?IMGDV:IMGD)[m][1]+'" alt="'+esc(label+', '+MOODS[m].toLowerCase())+'">'};
+  const bot=(sex,m,label,fig)=>{if(fig==="barry")return '<img class="bot barry" src="bot/barry.webp" width="244" height="440" alt="'+esc(label+', Barry')+'">';const v=sex==="v";return '<img class="bot" src="bot/'+(v?"v/":"")+m+'.webp" width="'+(v?IMGDV:IMGD)[m][0]+'" height="'+(v?IMGDV:IMGD)[m][1]+'" alt="'+esc(label+', '+MOODS[m].toLowerCase())+'">'};
   const moodOf=pl=>{const v=BT[pl.id+".mood"];return MOODS[v]?v:pl.mood};
   const textOf=(pl,v)=>{let t=BT[pl.id+".text"];if(t==null||t==="")t=pl.def;Object.keys(v||{}).forEach(k=>{t=t.split("{"+k+"}").join(v[k])});return t};
   const RBV={"hof-winnaars":"v","bad-pagina":"m","rb-intro":"m","rb-klassement":"v","rb-uitdagingen":"m","rb-spelregels":"v","rb-jury":"m","rb-privacy":"v","rb-vragen":"m"};
-  const botHtml=(id,v)=>{const pl=PL[id];return '<div class="botrow botv"><div class="bubble"><div class="who">'+esc(BT[pl.id+".name"]||BOT.name)+'</div><p class="say">'+esc(textOf(pl,v))+'</p></div>'+bot(RBV[id]||window.AV,moodOf(pl),BOT.name)+'</div>'};
+  const botHtml=(id,v)=>{const pl=PL[id],fg=BT[pl.id+".fig"]==="barry"?"barry":"";return '<div class="botrow botv"><div class="bubble"><div class="who">'+esc(BT[pl.id+".name"]||(fg?"Barry":BOT.name))+'</div><p class="say">'+esc(textOf(pl,v))+'</p></div>'+bot(RBV[id]||window.AV,moodOf(pl),BOT.name,fg)+'</div>'};
   window.__botCard=(sex,mood,html)=>'<div class="botrow botv zb"><div class="bubble"><div class="who">'+esc(BT["bot.bed.name"]||BOT.name)+'</div><p class="say">'+html+'</p></div>'+bot(sex,mood,BOT.name)+'</div>';
   function renderBot(){document.querySelectorAll("#botrow,[data-bot]").forEach(el=>{const id=el.dataset.bot||"bad-pagina";if(!PL[id])return;el.innerHTML=botHtml(id).replace(/^<div class="botrow botv">|<\/div>$/g,"");el.hidden=false})}
   /* Teksten, naam en karakter per plek staan in bot.json naast deze pagina. Ontbreekt het bestand, dan gelden de standaardwaarden hierboven. */
@@ -1547,7 +1547,7 @@ async function startSupabase(){
       const r=await fetch("bot.json",{cache:"no-cache"});
       if(r.ok){const j=await r.json();BT={};
         if(j.name)BT["bot.bed.name"]=j.name;
-        Object.keys(j.places||{}).forEach(id=>{const o=j.places[id]||{};if(o.text)BT[id+".text"]=o.text;if(o.mood)BT[id+".mood"]=o.mood;if(o.name)BT[id+".name"]=o.name});
+        Object.keys(j.places||{}).forEach(id=>{const o=j.places[id]||{};if(o.text)BT[id+".text"]=o.text;if(o.mood)BT[id+".mood"]=o.mood;if(o.name)BT[id+".name"]=o.name;if(o.fig)BT[id+".fig"]=String(o.fig).toLowerCase()});
       }
     }catch(e){}
     setNames();renderBot();
