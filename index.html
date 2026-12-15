@@ -946,6 +946,7 @@ items.push({k:"ev",key:"man|20261106a",d:"2026-11-06",ts:new Date("2026-11-06T06
   items.push({k:"ev",key:"man|20261114a",d:"2026-11-14",ts:new Date("2026-11-14T11:15:00").getTime(),tm:false,sex:"m",mood:"straks",h:"Het is weekend en de zon schijnt buiten, geen excuses! ps check ook even de update in de Bike Messenger tab, we tellen af ⏰"});
   items.push({k:"ev",key:"man|20261115a",d:"2026-11-15",ts:new Date("2026-11-15T09:55:00").getTime(),tm:false,sex:"m",mood:"zelfspot",h:"Trainen is voor talentlozen - Bobbie Traksel"});
   items.push({k:"ev",key:"man|20261118a",d:"2026-11-18",ts:new Date("2026-11-18T10:00:00").getTime(),tm:false,sex:"v",mood:"strat",h:"Je moet trappen, niet zeuren - Ventoux, 2015"});
+  items.push({k:"ev",key:"man|20261215a",d:"2026-12-15",ts:new Date("2026-12-15T12:00:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"barry",h:"Hee Barry hier, even checken of ik hier tot mijn recht kom! Geef me een BEAT als je mij hier vaker wil zien."});
   items.sort((a,b)=>b.ts-a.ts);return {items:items.filter(o=>(o.k==="ev"?o.d:o.r[0])>=FEEDSTART),per,perh};
 }
 function fDate(ds){const t=new Date(ds+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)}
@@ -1148,7 +1149,7 @@ function renderFeed(){
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   feedPaint(el,sh.length?sh.map(o=>{
-    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h):""}<div class="fct">${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7))}</div>`;
+    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig):""}<div class="fct">${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7))}</div>`;
     const r=o.r,rd=new Date(o.ts).toLocaleDateString("sv");
     const k0=r[1]+"|"+r[0],vv=(+r[7]||0)>=1000,cc=r[6]>=100;
     /* Awards staan in de tegel zelf, onder de waarde: Century Crack in de kilometertegel met de meeste km, Vertical Viking in de Bergbaas-tegel */
@@ -1536,12 +1537,12 @@ async function startSupabase(){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const IMGD={strat:[345,440],motiv:[384,439],trots:[376,440],eigen:[281,440],straks:[281,423],zorg:[393,406],ongeduld:[335,421],zelfspot:[318,409]};
   const IMGDV={"trots":[407,426],"strat":[379,442],"eigen":[399,410],"motiv":[399,422],"straks":[379,420],"zorg":[417,410],"zelfspot":[382,405],"ongeduld":[386,401]};
-  const bot=(sex,m,label)=>{const v=sex==="v";return '<img class="bot" src="bot/'+(v?"v/":"")+m+'.webp" width="'+(v?IMGDV:IMGD)[m][0]+'" height="'+(v?IMGDV:IMGD)[m][1]+'" alt="'+esc(label+', '+MOODS[m].toLowerCase())+'">'};
+  const bot=(sex,m,label,fig)=>{if(fig==="barry")return '<img class="bot barry" src="bot/barry.webp" width="244" height="440" alt="'+esc(label+', Barry')+'">';const v=sex==="v";return '<img class="bot" src="bot/'+(v?"v/":"")+m+'.webp" width="'+(v?IMGDV:IMGD)[m][0]+'" height="'+(v?IMGDV:IMGD)[m][1]+'" alt="'+esc(label+', '+MOODS[m].toLowerCase())+'">'};
   const moodOf=pl=>{const v=BT[pl.id+".mood"];return MOODS[v]?v:pl.mood};
   const textOf=(pl,v)=>{let t=BT[pl.id+".text"];if(t==null||t==="")t=pl.def;Object.keys(v||{}).forEach(k=>{t=t.split("{"+k+"}").join(v[k])});return t};
   const RBV={"hof-winnaars":"v","bad-pagina":"m","rb-intro":"m","rb-klassement":"v","rb-uitdagingen":"m","rb-spelregels":"v","rb-jury":"m","rb-privacy":"v","rb-vragen":"m"};
-  const botHtml=(id,v)=>{const pl=PL[id];return '<div class="botrow botv"><div class="bubble"><div class="who">'+esc(BT[pl.id+".name"]||BOT.name)+'</div><p class="say">'+esc(textOf(pl,v))+'</p></div>'+bot(RBV[id]||window.AV,moodOf(pl),BOT.name)+'</div>'};
-  window.__botCard=(sex,mood,html)=>'<div class="botrow botv zb"><div class="bubble"><div class="who">'+esc(BT["bot.bed.name"]||BOT.name)+'</div><p class="say">'+html+'</p></div>'+bot(sex,mood,BOT.name)+'</div>';
+  const botHtml=(id,v)=>{const pl=PL[id],fg=BT[pl.id+".fig"]==="barry"?"barry":"";return '<div class="botrow botv"><div class="bubble"><div class="who">'+esc(BT[pl.id+".name"]||(fg?"Barry":BOT.name))+'</div><p class="say">'+esc(textOf(pl,v))+'</p></div>'+bot(RBV[id]||window.AV,moodOf(pl),BOT.name,fg)+'</div>'};
+  window.__botCard=(sex,mood,html,fig)=>'<div class="botrow botv zb"><div class="bubble"><div class="who">'+esc(fig==="barry"?"Barry":(BT["bot.bed.name"]||BOT.name))+'</div><p class="say">'+html+'</p></div>'+bot(sex,mood,BOT.name,fig)+'</div>';
   function renderBot(){document.querySelectorAll("#botrow,[data-bot]").forEach(el=>{const id=el.dataset.bot||"bad-pagina";if(!PL[id])return;el.innerHTML=botHtml(id).replace(/^<div class="botrow botv">|<\/div>$/g,"");el.hidden=false})}
   /* Teksten, naam en karakter per plek staan in bot.json naast deze pagina. Ontbreekt het bestand, dan gelden de standaardwaarden hierboven. */
   async function loadBotTexts(){
@@ -1549,7 +1550,7 @@ async function startSupabase(){
       const r=await fetch("bot.json",{cache:"no-cache"});
       if(r.ok){const j=await r.json();BT={};
         if(j.name)BT["bot.bed.name"]=j.name;
-        Object.keys(j.places||{}).forEach(id=>{const o=j.places[id]||{};if(o.text)BT[id+".text"]=o.text;if(o.mood)BT[id+".mood"]=o.mood;if(o.name)BT[id+".name"]=o.name});
+        Object.keys(j.places||{}).forEach(id=>{const o=j.places[id]||{};if(o.text)BT[id+".text"]=o.text;if(o.mood)BT[id+".mood"]=o.mood;if(o.name)BT[id+".name"]=o.name;if(o.fig)BT[id+".fig"]=String(o.fig).toLowerCase()});
       }
     }catch(e){}
     setNames();renderBot();
