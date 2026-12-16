@@ -806,6 +806,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
         </div>
       </div></details>
     </div>
+    <details class="pm" id="p-dl" hidden><summary>Inlogdiagnose (alleen staging)</summary><div class="pmb"><pre id="p-dlt" style="white-space:pre-wrap;font-size:11px;margin:0"></pre></div></details>
     <div id="p-msg" class="em" role="alert"></div>
     <div class="ba"><button class="dk" id="p-out">Uitloggen</button><button id="p-close" autofocus>Sluiten</button></div>
   </div>
@@ -1491,6 +1492,16 @@ async function startSupabase(){
   };
   const sb=createClient(SB.url,SB.key,{auth:{storage:store,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
   const session=async()=>(await sb.auth.getSession()).data.session;
+  if(window.IS_STAGING){try{
+    const LK="bedAuthLog",rd=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};
+    window.__authLog=(m)=>{try{const l=rd();l.push(new Date().toLocaleString("nl-NL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" "+m);localStorage.setItem(LK,JSON.stringify(l.slice(-60)))}catch(e){}};
+    window.__authLogGet=()=>rd().join("\n")||"(leeg)";
+    const first=rd().length===0,sa=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+    let st="geen sessie in opslag";try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));if(k){const o=JSON.parse(localStorage.getItem(k));const m=Math.round((o.expires_at*1000-Date.now())/60000);st="sessie aanwezig, toegangsbewijs "+(m>=0?"verloopt over "+m+" min":"was "+(-m)+" min geleden verlopen")+", refresh-token "+(o.refresh_token?"aanwezig":"ONTBREEKT")}}catch(e){st="opslag onleesbaar"}
+    window.__authLog("START "+(sa?"(beginscherm-app)":"(browser)")+(first?" [log was leeg: opslag nieuw of gewist]":"")+": "+st);
+    sb.auth.onAuthStateChange((ev,ses)=>window.__authLog("event "+ev+(ses?" (ingelogd, verloopt "+new Date(ses.expires_at*1000).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+")":" (geen sessie)")));
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sb.auth.getSession().then(r=>window.__authLog("terug in beeld: "+(r.data.session?"sessie ok":"GEEN sessie")+(r.error?" fout: "+r.error.message:"")))});
+  }catch(e){}}
   const ensureAuth=async()=>{const s=await session();if(!s||s.user.is_anonymous)throw new Error("Niet ingelogd")};
   const ensureAdmin=async()=>{
     const s=await session();
@@ -1736,6 +1747,7 @@ async function startSupabase(){
   };
   P("p-close").onclick=()=>P("pdlg").close();
   P("p-out").onclick=logout;
+  if(window.IS_STAGING){const d=P("p-dl");d.hidden=false;d.addEventListener("toggle",()=>{if(d.open)P("p-dlt").textContent=window.__authLogGet?window.__authLogGet():"(geen log)"})}
 
   document.body.classList.add("in");
   window.__fbRes({
