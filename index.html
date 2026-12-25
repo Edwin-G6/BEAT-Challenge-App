@@ -972,7 +972,7 @@ items.push({k:"ev",key:"man|20261106a",d:"2026-11-06",ts:new Date("2026-11-06T06
   items.push({k:"ev",key:"man|20261118a",d:"2026-11-18",ts:new Date("2026-11-18T10:00:00").getTime(),tm:false,sex:"v",mood:"strat",h:"Je moet trappen, niet zeuren - Ventoux, 2015"});
   items.push({k:"ev",key:"man|20261215a",d:"2026-12-15",ts:new Date("2026-12-15T12:00:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"barry",h:"Hee Barry hier, even checken of ik hier tot mijn recht kom! Geef me een BEAT als je mij hier vaker wil zien."});
   items.push({k:"ev",key:"man|20261224a",d:"2026-12-24",ts:new Date("2026-12-24T16:40:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"eddy",pin:true,h:"Iedereen een mooie kerst gewenst! 🎄🌟"});
-  items.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);return {items:items.filter(o=>o.k==="ev"?(o.pin?o.d>=FEEDSTART:(!/^man\|/.test(o.key||"")&&o.d>=EVNEW)):o.r[0]>=FEEDSTART),per,perh};
+  items.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);return {items:items.filter(o=>o.k==="ev"?(!o.pin&&!/^man\|/.test(o.key||"")&&o.d>=EVNEW):o.r[0]>=FEEDSTART),per,perh};
 }
 function fDate(ds){const t=new Date(ds+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)}
 const BEATLOGO='<img src="beat-logo-wit.png" width="298" height="72" alt="BEAT">';
@@ -1191,7 +1191,7 @@ function renderFeed(){
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   feedPaint(el,sh.length?sh.map(o=>{
-    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig||"barry"):""}<div class="fct">${o.pin?"📌 Vastgepind · ":""}${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),o.nee)}</div>`;
+    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig||"barry"):""}<div class="fct">${o.pin?"📌 Vastgepind · ":""}${fDate(o.d)}</div></div>`;
     const r=o.r,rd=new Date(o.ts).toLocaleDateString("sv");
     const k0=r[1]+"|"+r[0],vv=(+r[7]||0)>=1000,cc=r[6]>=100;
     /* Awards staan in de tegel zelf, onder de waarde: Century Crack in de kilometertegel met de meeste km, Vertical Viking in de Bergbaas-tegel */
