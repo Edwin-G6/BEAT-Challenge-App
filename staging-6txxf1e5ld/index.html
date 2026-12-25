@@ -924,7 +924,7 @@ function init(keep){
   $("meta").textContent=`${dl(days[0])} t/m ${dl(days[days.length-1])} · ${new Set(rows.map(r=>r[1])).size} renners · ${nl(rows.length)} ritten`;
   render();
 }
-let feedN=15;const FEEDSTART="2026-11-01";
+let feedN=15;const FEEDSTART="2026-11-01";/* oude berichten van de avatars zijn weg; nieuwe automatische berichten (record, reeks) komen vanaf deze datum weer */const EVNEW="2026-12-26";
 const BEATS={m:new Map(),t:0,ok:false,busy:false};
 const FIST="👊";
 async function beatsLoad(force){if(!window.__beatLoad)return;if(!force&&BEATS.busy)return;if(!force&&Date.now()-BEATS.t<20000)return;BEATS.busy=true;
@@ -971,7 +971,7 @@ items.push({k:"ev",key:"man|20261106a",d:"2026-11-06",ts:new Date("2026-11-06T06
   items.push({k:"ev",key:"man|20261114a",d:"2026-11-14",ts:new Date("2026-11-14T11:15:00").getTime(),tm:false,sex:"m",mood:"straks",h:"Het is weekend en de zon schijnt buiten, geen excuses! ps check ook even de update in de Bike Messenger tab, we tellen af ⏰"});
   items.push({k:"ev",key:"man|20261215a",d:"2026-12-15",ts:new Date("2026-12-15T12:00:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"barry",h:"Hee Barry hier, even checken of ik hier tot mijn recht kom! Geef me een BEAT als je mij hier vaker wil zien."});
   items.push({k:"ev",key:"man|20261224a",d:"2026-12-24",ts:new Date("2026-12-24T16:40:00").getTime(),tm:false,sex:"m",mood:"trots",fig:"eddy",pin:true,h:"Iedereen een mooie kerst gewenst! 🎄🌟"});
-  items.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);return {items:items.filter(o=>o.k==="ev"?(o.pin&&o.d>=FEEDSTART):o.r[0]>=FEEDSTART),per,perh};
+  items.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);return {items:items.filter(o=>o.k==="ev"?(o.pin?o.d>=FEEDSTART:(!/^man\|/.test(o.key||"")&&o.d>=EVNEW)):o.r[0]>=FEEDSTART),per,perh};
 }
 function fDate(ds){const t=new Date(ds+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)}
 const BEATLOGO='<img src="beat-logo-wit.png" width="298" height="72" alt="BEAT">';
