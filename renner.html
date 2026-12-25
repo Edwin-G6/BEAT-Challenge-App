@@ -128,10 +128,10 @@ async function histInfo(tk,bib){
 /* Verdiende rugnummers: maandrugnummers (alleen maanden met een ontwerp) en De Langste Dag / De Hoogste Berg aan het einde van de maand. Pas zichtbaar na afronding van december 2026. */
 const FDM={"2026-12":"december 2026","2027-01":"januari 2027"},FDN={"2026-12":"De Grand Kerstballon","2027-01":"De Sky is de Limit"},EFIRST="2026-12";
 let EARN=null;
-const ymList=()=>{const cur=todayNL().slice(0,7),a=[];for(let m=EFIRST;m<cur;m=ymAdd(m,1))a.push(m);return a};
+const earnCur=()=>{const d=new Date(todayNL()+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,7)},ymList=()=>{const cur=earnCur(),a=[];for(let m=EFIRST;m<cur;m=ymAdd(m,1))a.push(m);return a};
 async function earnInfo(tk,bib){
   const ms=ymList();if(!ms.length)return null;
-  const lo=ms[0]+"-01",hi=todayNL().slice(0,7)+"-01",h={apikey:SB.key,Authorization:"Bearer "+tk},per=new Map(),up=new Set();
+  const lo=ms[0]+"-01",hi=earnCur()+"-01",h={apikey:SB.key,Authorization:"Bearer "+tk},per=new Map(),up=new Set();
   (DAYSROWS||[]).forEach(x=>(x.rows||[]).forEach(q=>{if(q[0]>=lo&&q[0]<hi){const k=q[1]+"|"+q[0],o=per.get(k)||{km:0,hm:0};o.km+=+q[6]||0;o.hm+=+q[7]||0;per.set(k,o);up.add(k)}}));
   for(let off=0;;off+=1000){
     const r=await fetch(SB.url+"/rest/v1/entries?select=name,date,km_out,km_in,km_city,km_el,hm&date=gte."+lo+"&date=lt."+hi+"&order=date.asc,name.asc&limit=1000&offset="+off,{headers:h});
