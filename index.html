@@ -1191,7 +1191,7 @@ function renderFeed(){
   const cnt=new Map(),lastT=new Map();ENT.forEach(r=>{const k=r[1]+"|"+r[0];cnt.set(k,(cnt.get(k)||0)+1);if(r[12]!==false&&r[10]&&r[10]>(lastT.get(k)||0))lastT.set(k,r[10])});
   const sh=F.items.slice(0,feedN);
   feedPaint(el,sh.length?sh.map(o=>{
-    if(o.k==="ev")return `<div class="fb${o.pin?"":" np"}">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig):""}<div class="fct">${o.pin?"📌 Vastgepind · ":""}${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),o.nee)}</div>`;
+    if(o.k==="ev")return `<div class="fb">${window.__botCard?window.__botCard(o.sex,o.mood,o.h,o.fig||"barry"):""}<div class="fct">${o.pin?"📌 Vastgepind · ":""}${fDate(o.d)}</div>${beatRow(o.key||"auto|"+o.d+"|"+[...String(o.h)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),o.nee)}</div>`;
     const r=o.r,rd=new Date(o.ts).toLocaleDateString("sv");
     const k0=r[1]+"|"+r[0],vv=(+r[7]||0)>=1000,cc=r[6]>=100;
     /* Awards staan in de tegel zelf, onder de waarde: Century Crack in de kilometertegel met de meeste km, Vertical Viking in de Bergbaas-tegel */
