@@ -168,7 +168,7 @@ function earnCard(){
   const bib=k=>'<div class="fbib '+k+'" aria-hidden="true"><div class="tp"><img src="beat-logo-wit.png" width="298" height="72" alt=""></div><b style="font-size:'+fs+'px">'+esc(nr)+'</b></div>';
   const slot=(on,k,label,name,n)=>'<div class="vp'+(on?" on":"")+'"><div class="vs">'+(on?bib(k):"")+(on&&n>1?'<span class="vn" aria-hidden="true">'+n+'×</span>':"")+'</div><div class="vl">'+esc(label)+'</div>'+(on&&(name||n>1)?'<small>'+esc(name)+(name&&n>1?" · ":"")+(n>1?n+" keer behaald":"")+'</small>':"")+'</div>';
   const mon=y=>EARN.mo.filter(m=>m.ym.startsWith(y+"-")).map(m=>{const mm=+m.ym.slice(5,7);return slot(m.got,"fd fd-"+m.ym,MAANDEN[mm-1],FDN[m.ym]||"Maandrugnummer",1)}).join("");
-  return '<h2 class="eh">Jouw <span style="color:var(--dt)">Rugnummers</span></h2><div class="vb">'
+  return '<h2 class="eh">'+(typeof RB_OWN!=="undefined"&&RB_OWN?'Jouw ':'')+'<span style="color:var(--dt)">Rugnummers</span></h2><div class="vb">'
    +'<div class="vbh">Maandrugnummers</div><p class="vbe">Haal het maandoel van een maand en het rugnummer van die maand komt in je verzameling.</p>'
    +'<div class="vyh">2026</div><div class="vg">'+mon(2026)+'</div>'
    +'<div class="vyh">2027</div><div class="vg">'+mon(2027)+'</div>'
@@ -236,7 +236,7 @@ function render(d){
   });
   $("app").innerHTML=
    (d.own_private?'<div class="own">🔒 <b>Je pagina staat op privé.</b> Anderen zien alleen een melding. Jij ziet hem nog wel, omdat je bent ingelogd.</div>':'')+
-   '<div class="card"><h1>'+(window.RB_EMB?'Jouw <span style="color:var(--dt)">stats</span>':esc(d.name))+'</h1><div class="sub">Rugnummer '+d.bib+' · '+MAANDEN[m-1]+' '+y+'</div>'+mbar+
+   '<div class="card"><h1>'+(typeof RB_OWN!=="undefined"&&RB_OWN?'Jouw <span style="color:var(--dt)">stats</span>':esc(d.name))+'</h1><div class="sub">Rugnummer '+d.bib+' · '+MAANDEN[m-1]+' '+y+'</div>'+mbar+
    '<div class="kpi">'+tile2("Totaal",fmt(total),"km",Y?fmt(Y.tot):"…")+
    tile2("Dagen met 25 km of meer",ok,"/ "+gone.length,Y?Y.g25:"…","","","",Y?"/ "+Y.gone:"")+
    '<div class="k wide" id="mx">'+STREAK+'</div></div>'+chartCard(Y)+
