@@ -229,7 +229,7 @@ function render(d){
   });
   $("app").innerHTML=
    (d.own_private?'<div class="own">🔒 <b>Je pagina staat op privé.</b> Anderen zien alleen een melding. Jij ziet hem nog wel, omdat je bent ingelogd.</div>':'')+
-   '<div class="card"><h1>'+esc(d.name)+'</h1><div class="sub">Rugnummer '+d.bib+' · '+MAANDEN[m-1]+' '+y+'</div>'+mbar+
+   '<div class="card"><h1>'+(document.documentElement.classList.contains("emb")?'Jouw <span style="color:var(--dt)">stats</span>':esc(d.name))+'</h1><div class="sub">Rugnummer '+d.bib+' · '+MAANDEN[m-1]+' '+y+'</div>'+mbar+
    '<div class="kpi">'+tile2("Totaal",fmt(total),"km",Y?fmt(Y.tot):"…")+
    tile2("Dagen met 25 km of meer",ok,"/ "+gone.length,Y?Y.g25:"…","","","",Y?"/ "+Y.gone:"")+
    '<div class="k wide" id="mx">'+STREAK+'</div></div>'+chartCard(Y)+
