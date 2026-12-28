@@ -382,6 +382,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .yb.row{display:flex;gap:14px;align-items:flex-start;line-height:1.55;font-size:15px}
 .yb.row svg{flex:none;margin-top:2px;color:var(--yh)}
 .yb h3.yh{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--yh)}
+.zdt>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.zdt>summary::-webkit-details-marker{display:none}.zdt>summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:0 0 auto;margin-top:-3px}.zdt[open]>summary::after{transform:rotate(-135deg);margin-top:3px}.zdt>summary:focus-visible{outline:2px solid var(--tq);outline-offset:3px;border-radius:8px}.yb>.zdt>summary.yh{margin:0;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--yh)}.yb>.zdt[open]>summary.yh{margin-bottom:14px}.zdt>.zdb>.yb{margin-top:0}@media (prefers-reduced-motion:reduce){.zdt>summary::after{transition:none}}
 .yb .zc{box-shadow:none;color:var(--ink)}
 .yb .zc h3{color:var(--yh)}
 .zo .yb{margin-bottom:0}
@@ -1284,6 +1285,13 @@ const bibPop=el=>{const i=BIBINFO(el);if(!i)return;let d=document.getElementById
 let BIBPREV=null;const bibClose=()=>{const d=document.getElementById("bibpop");if(d)d.hidden=true;if(BIBPREV){try{BIBPREV.focus()}catch(e){}BIBPREV=null}};
 document.addEventListener("click",e=>{const b=e.target.closest(".feed .fbib[data-k]");if(b){e.preventDefault();e.stopPropagation();bibPop(b)}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")bibClose();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".feed .fbib[data-k]")){e.preventDefault();bibPop(e.target)}});
+/* Rennersbriefing: elk onderwerp is uitklapbaar, zodat je in één oogopslag de onderwerpen ziet */
+(()=>{const zo=document.querySelector(".zo");if(!zo||zo.dataset.zdt)return;zo.dataset.zdt="1";
+const mk=(sum,kids)=>{const d=document.createElement("details");d.className="zdt";d.appendChild(sum);const b=document.createElement("div");b.className="zdb";kids.forEach(k=>b.appendChild(k));d.appendChild(b);return d};
+const stop=e=>!e||e.classList.contains("zl")||e.classList.contains("mailbox")||(e.classList.contains("yb")&&e.querySelector(":scope>h3.yh"))||(e.dataset&&/^rb-(jury|privacy|vragen)$/.test(e.dataset.bot||""));
+[...zo.querySelectorAll(":scope>.zl")].forEach(z=>{const sum=document.createElement("summary");sum.className="zl";while(z.firstChild)sum.appendChild(z.firstChild);const kids=[];let n=z.nextElementSibling;while(n&&!stop(n)){kids.push(n);n=n.nextElementSibling}const d=mk(sum,kids);z.replaceWith(d)});
+[...zo.querySelectorAll(":scope>.yb")].forEach(y=>{const h=y.querySelector(":scope>h3.yh");if(!h)return;const sum=document.createElement("summary");sum.className="yh";while(h.firstChild)sum.appendChild(h.firstChild);const kids=[...y.children].filter(c=>c!==h);const d=mk(sum,kids);h.remove();y.appendChild(d)});
+})();
 const RBIB=()=>{const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
 el.innerHTML=`<div class="zr"><span class="fbs">${b(58,"fd")}</span><div><b class="zt">De Grand Kerstballon (finisher december 2026)</b></div></div><div class="zr"><span class="fbs">${b(112,"fd fd-2027-01")}</span><div><b class="zt">De Artifarti (finisher januari 2027)</b></div></div><div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b></div></div><div class="zr"><span class="fbs">${b(212,"cb")}</span><div><b class="zt">De 100 dagen plus club (paars)</b></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b></div></div>`};
 const bibJ=(n,c,ym)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}${c==="fd"&&ym?" fd-"+ym:""}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
