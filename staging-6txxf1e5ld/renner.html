@@ -126,7 +126,7 @@ async function histInfo(tk,bib){
   (await r.json()).forEach(x=>{if(x.date<BSTART)addRit(x.date,+x.km_out||0,+x.km_in||0,+x.km_city||0,+x.km_el||0,+x.hm||0)});
 }
 /* Verdiende rugnummers: maandrugnummers (alleen maanden met een ontwerp) en De Langste Dag / De Hoogste Berg aan het einde van de maand. Pas zichtbaar na afronding van december 2026. */
-const FDM={"2026-12":"december 2026","2027-01":"januari 2027"},FDN={"2026-12":"De Grand Kerstballon","2027-01":"De Sky is de Limit"},EFIRST="2026-12";
+const FDM={"2026-12":"december 2026","2027-01":"januari 2027"},FDN={"2026-12":"De Grand Kerstballon"},EFIRST="2026-12";
 let EARN=null;
 const earnCur=()=>{const d=new Date(todayNL()+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,7)},ymList=()=>{const cur=earnCur(),a=[];for(let m=EFIRST;m<cur;m=ymAdd(m,1))a.push(m);return a};
 async function earnInfo(tk,bib){
