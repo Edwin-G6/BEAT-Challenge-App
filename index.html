@@ -382,6 +382,8 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .yb.row{display:flex;gap:14px;align-items:flex-start;line-height:1.55;font-size:15px}
 .yb.row svg{flex:none;margin-top:2px;color:var(--yh)}
 .yb h3.yh{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--yh)}
+.zms{margin:22px 4px 0}.zms p{margin:6px 0 0;font-size:14.5px;line-height:1.5}.rbm{margin:0 0 16px}.rbm h2{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.rbm .rbmr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rbm .zbib{margin:0;display:flex}.rbm .rbmt{flex:1 1 0;min-width:0}.rbm .rbmt b{display:block;font-size:20px;font-weight:900;font-style:italic;color:var(--dt)}.rbm .rbmt p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.rbm .rbmt .rbk{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
+.zdt>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.zdt>summary::-webkit-details-marker{display:none}.zdt>summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:0 0 auto;margin-top:-3px}.zdt[open]>summary::after{transform:rotate(-135deg);margin-top:3px}.zdt>summary:focus-visible{outline:2px solid var(--tq);outline-offset:3px;border-radius:8px}.yb>.zdt>summary.yh{margin:0;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--yh)}.yb>.zdt[open]>summary.yh{margin-bottom:14px}.zdt>.zdb>.yb{margin-top:0}.yb.ybz{background:none;border:0;border-radius:0;padding:0;color:inherit}.yb.ybz .zc{box-shadow:var(--sh)}@media (prefers-reduced-motion:reduce){.zdt>summary::after{transition:none}}
 .yb .zc{box-shadow:none;color:var(--ink)}
 .yb .zc h3{color:var(--yh)}
 .zo .yb{margin-bottom:0}
@@ -419,7 +421,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
 .botrow .bubble{position:relative;background:var(--mint2);border:2.5px solid var(--dt);border-radius:22px;padding:12px 16px;width:100%;text-align:center;box-shadow:0 4px 0 rgba(42,122,116,.18)}
 .botrow .bubble::before{content:"";position:absolute;bottom:-15px;left:var(--tl);margin-left:-13px;border:13px solid transparent;border-bottom:0;border-top-color:var(--dt)}
 .botrow .bubble::after{content:"";position:absolute;bottom:-9px;left:var(--tl);margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--mint2)}
-.botrow .who{font:700 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dt);margin-bottom:3px}
+[data-bot^="rb-"]{display:none!important}.botrow .who{font:700 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dt);margin-bottom:3px}
 .botrow .say{white-space:pre-line;color:var(--ink);margin:0;font-size:17px;font-weight:700;line-height:1.3}
 #botrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
 .zb{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
@@ -690,13 +692,13 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
   <button class="fm" id="feedmore" hidden>Toon eerdere BEATS</button>
 </div>
 <div class="zo">
-  <section class="card tb"><h1>Rennersbriefing: de <em>BEAT Every Day</em></h1></section>
+  <section class="card tb"><h1>Rennersbriefing: de <em>BEAT Every Day</em></h1><p class="sub" style="margin:6px 0 0">Alles wat je wilt weten over de uitdaging, rugnummers en de rest!</p></section>
+  <section class="card rbm" id="rbmaand" hidden aria-labelledby="rbm-h"><h2 id="rbm-h">Rugnummer <span class="gr">van de maand</span></h2><div class="rbmr"><div class="zbib" id="rbmb"></div><div class="rbmt" id="rbmt"></div></div></section>
   <div class="botrow botv zb" data-bot="rb-intro" hidden></div>
-  <div class="yb row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Let op: dit is BETA versie.</b> BEAT Every Day is nieuw en nog volop in ontwikkeling. Merk je problemen of werkt iets niet goed? Meld het dan (graag zelfs!) in het Clubhuis, zodat we het kunnen oplossen.</div></div>
 
-  <div class="zl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>De twee klassementen</div>
+  <div class="zl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>De lopende uitdagingen</div>
   <div class="botrow botv zb" data-bot="rb-klassement" hidden></div>
-  <div class="zg">
+  <div class="zg3">
     <div class="zc">
       <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>BAD: BEAT Average Day Ranking</h3>
       <p>Dit is de doorlopende maandchallenge. Hij loopt van de eerste tot en met de laatste dag van iedere maand en begint op de 1e weer opnieuw. Het idee is dat je gedurende de maand meer dan gemiddeld <b>25 kilometer per dag</b> fietst. Rustdagen zijn toegestaan. Een maand kun je nog aanvullen tot en met de 1e van de volgende maand, daarna gaat hij op slot en staat de maandwinnaar vast.</p>
@@ -708,17 +710,38 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
       <p>Een dag met <b>25 km of meer</b> telt mee voor je streak. Er zijn <b>geen rustdagen</b>: mis je een dag, dan begint je huidige streak weer bij nul.</p>
       <p>Heb je meer dan 100 dagen op rij? Dan zit je in de <b>100 dagen plus club</b>!</p>
     </div>
+    <div class="zc">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Bike Messenger</h3>
+      <p>Eén <b>BEAT-tas</b> reist van renner naar renner, vanaf <b>1 januari 2027</b>. Wie de tas heeft, brengt hem met de fiets naar de volgende renner. Die meldt in de app dat hij of zij de tas heeft en brengt hem daarna weer verder.</p>
+      <p>Je hebt <b>7 dagen</b> om de tas door te brengen. Kun je een keer niet, bijvoorbeeld door vakantie? Dan speel je een van je <b>twee wildcards</b> uit en gaat de tas naar iemand anders.</p>
+      <p>Meedoen? Vul je <b>postcode</b> in bij <b>Mijn profiel</b>, onder het kopje <b>Bike Messenger</b>. In het tabblad Bike Messenger zie je waar de tas is en naar wie hij gaat.</p>
+    </div>
   </div>
 
-  <div class="zl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Doorlopende uitdagingen</div>
-  <div class="botrow botv zb" data-bot="rb-uitdagingen" hidden></div>
-  <div class="zg3">
+  <div class="zms"><div class="sub">Uitdagingen per maand</div><p>Elke maand opnieuw: wie in een maand de meeste kilometers of hoogtemeters heeft, wint de titel van die maand. Op de 1e begint iedereen weer bij nul. Je kilometers tellen uiteraard wel mee voor het jaartotaal.</p></div>
+    <div class="zg3" style="margin-top:12px">
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>BEAT Road Warrior</h3><p>Meeste buiten kilometers.</p></div>
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>BEAT Zwift Warrior</h3><p>Meeste binnen kilometers.</p></div>
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>BEAT Stadsfietsbeuker</h3><p>Meeste stadsfietskilometers.</p></div>
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><path d="M22 11v2"/></svg>eBike</h3><p>Je raadt het al: de meeste eBike kilometers.</p></div>
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>BEAT Bergbaas</h3><p>Meeste hoogtemeters.</p></div>
     <div class="zc"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Hall of Fame</h3><p>De winnaars komen in de Hall of Fame.</p></div>
+  </div>
+
+  <div class="zl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Je persoonlijke rennerspagina</div>
+  <div class="zg">
+    <div class="zc">
+      <h3>Zo open je hem</h3>
+      <p>Elke renner heeft een eigen pagina. Tik in de app op een rennersnaam met rugnummer, bijvoorbeeld in de BEATS-feed of in een klassement, en je ziet de pagina van die renner.</p>
+      <p>Je eigen pagina vind je ook via <b>Mijn profiel</b>, met de knop <b>Naar jouw Rennerskaart</b>.</p>
+      <p>De pagina is alleen te zien voor ingelogde renners. Wil je hem verbergen? Dan zet je hem uit in Mijn profiel. Anderen zien dan alleen een melding, jij ziet hem zelf nog wel.</p>
+    </div>
+    <div class="zc">
+      <h3>Wat je erop ziet</h3>
+      <p>Bovenaan staan de naam, het rugnummer en de voortgang naar het maanddoel. Daaronder zie je het <b>totaal aantal kilometers</b>, het aantal dagen met 25 km of meer en je <b>maximale streak</b>.</p>
+      <p>Verder zie je de <b>kilometers per maand</b> van het hele jaar en je <b>totaal per categorie</b>. In de kalender zie je dag voor dag wat je hebt gefietst, en met de pijltjes bladeer je door de maanden.</p>
+      <p>Vanaf 2 januari staan hier ook je <b>verdiende rugnummers</b>.</p>
+    </div>
   </div>
 
   <div class="zl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>De speciale rugnummers</div>
@@ -734,7 +757,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
       <p><b>Eén bezitter.</b> Van elk speciaal rugnummer is er per maand maar één bezitter. Verbetert iemand anders het record, dan neemt die het rugnummer over en is de vorige bezitter weer groen, ook op de eerdere ritten van die maand. Bij een gelijke stand houdt de eerste het rugnummer.</p>
       <p><b>Blijft in die maand van jou.</b> Heb je een rugnummer verdiend en is de maand voorbij, dan blijft het bij jouw ritten van die maand staan, ook in de tegels van die maand. Op de 1e van de volgende maand begint iedereen weer opnieuw.</p>
       <p><b>Paars: de 100 dagen plus club.</b> Dit rugnummer krijg je niet met een maandrecord, maar zolang je streak van meer dan 100 dagen loopt. Breekt je streak, dan ben je weer groen. Meerdere renners kunnen dit rugnummer tegelijk hebben.</p>
-      <p><b>Meer dan één.</b> Heb je in dezelfde maand zowel de Langste Dag als de Hoogste Berg, dan staan beide rugnummers naast elkaar voor je naam. De volgorde is: het maandrugnummer van die maand (zoals De Grand Kerstballon in december en De Artifarti in januari), De Langste Dag, De Hoogste Berg en daarna paars. Een speciaal rugnummer vervangt altijd het gewone groene rugnummer.</p>
+      <p><b>Meer dan één.</b> Heb je in dezelfde maand zowel de Langste Dag als de Hoogste Berg, dan staan beide rugnummers naast elkaar voor je naam. De volgorde is: het maandrugnummer van die maand (zoals De Grand Kerstballon in december<span id="rbjan"></span>), De Langste Dag, De Hoogste Berg en daarna paars. Een speciaal rugnummer vervangt altijd het gewone groene rugnummer.</p>
     </div>
   </div>
 
@@ -782,6 +805,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
   </div>
 
   <div class="botrow botv zb" data-bot="rb-vragen" hidden></div>
+  <div class="yb row" style="margin-top:26px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Let op: dit is de BETA versie.</b> BEAT Every Day is nieuw en nog volop in ontwikkeling. Merk je problemen of werkt iets niet goed? Meld het dan (graag zelfs!) in het Clubhuis, zodat we het kunnen oplossen.</div></div>
   <div class="mailbox">
     <div class="ki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
     <div class="mt"><b>Vragen of opmerkingen?</b><span>Opmerkingen over de challenge of over de app kunnen worden gesteld in het BEAT Online Clubhuis of via de mail aan:</span></div>
@@ -903,7 +927,9 @@ function renderBed(){
 }
 const VIEWS={map:["m-map","Bike Messenger"],bad:["m-bad","BAD"],bed:["m-bed","STREAK"],hof:["m-hof","Hall of Fame"],zo:["m-zo","Rennersbriefing"],feed:["m-feed","BEATS Feed"]};
 function toggleMenu(f){const o=f===undefined?!document.body.classList.contains("mo"):f;document.body.classList.toggle("mo",o);const b=$("burger");if(b)b.setAttribute("aria-expanded",o)}
-function setView(v){if(document.body.dataset.view!==v){track("Tab bekeken",{tab:VIEWS[v][1]});try{window.scrollTo(0,0)}catch(e){}}document.body.dataset.view=v;for(const k in VIEWS){const on=k===v;$(VIEWS[k][0]).setAttribute("aria-pressed",on);const t=$("t-"+k);if(t)t.setAttribute("aria-pressed",on)}toggleMenu(false)}
+function setView(v,q){if(document.body.dataset.view!==v){if(!q)track("Tab bekeken",{tab:VIEWS[v][1]});try{window.scrollTo(0,0)}catch(e){}}document.body.dataset.view=v;try{sessionStorage.setItem("bedView",v)}catch(e){}for(const k in VIEWS){const on=k===v;$(VIEWS[k][0]).setAttribute("aria-pressed",on);const t=$("t-"+k);if(t)t.setAttribute("aria-pressed",on)}toggleMenu(false)}
+/* na verversen blijf je op de pagina waar je was (alleen binnen hetzelfde tabblad of dezelfde app-sessie) */
+try{const v0=sessionStorage.getItem("bedView");if(v0&&v0!=="feed"&&VIEWS[v0])setView(v0,1)}catch(e){}
 function agg(list){const m=new Map();for(const r of list){let o=m.get(r[1]);if(!o){o={name:r[1],out:0,in:0,city:0,el:0,tot:0,hm:0};m.set(r[1],o)}
   o.out+=r[2];o.in+=r[3];o.city+=r[4];o.el+=r[5];o.tot+=r[6];o.hm+=r[7]}return m}
 function dl(d){return new Date(d+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"})}
@@ -1279,8 +1305,16 @@ const bibPop=el=>{const i=BIBINFO(el);if(!i)return;let d=document.getElementById
 let BIBPREV=null;const bibClose=()=>{const d=document.getElementById("bibpop");if(d)d.hidden=true;if(BIBPREV){try{BIBPREV.focus()}catch(e){}BIBPREV=null}};
 document.addEventListener("click",e=>{const b=e.target.closest(".feed .fbib[data-k]");if(b){e.preventDefault();e.stopPropagation();bibPop(b)}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")bibClose();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".feed .fbib[data-k]")){e.preventDefault();bibPop(e.target)}});
-const RBIB=()=>{const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
-el.innerHTML=`<div class="zr"><span class="fbs">${b(58,"fd")}</span><div><b class="zt">De Grand Kerstballon (finisher december 2026)</b><p>Voorbeeld: Jan (rugnummer 58) haalt in december het maandoel van 775 km en is daarmee finisher van de BAD uitdaging. Hij of zij krijgt het rugnummer op het moment dat het maandoel gehaald is en heeft het bij al zijn of haar ritten van december. Elke maand heeft een eigen maandrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(112,"fd fd-2027-01")}</span><div><b class="zt">De Artifarti (finisher januari 2027)</b><p>Voorbeeld: Lotte (rugnummer 112) haalt in januari het maandoel van 775 km. Haar rugnummer heeft dan bij al haar ritten van januari een detail van een pentekening van Edwin.</p></div></div><div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b><p>Voorbeeld: Sanne (rugnummer 87) fietst op 15 november 215 km, de meeste kilometers van die maand op één dag. Haar ritten van november hebben het zeeblauwe rugnummer.</p></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b><p>Voorbeeld: Tim (rugnummer 142) klimt op 22 november 1.729 hoogtemeters op één dag. Zijn of haar ritten van november hebben het bergrugnummer.</p></div></div><div class="zr"><span class="fbs">${b(212,"cb")}</span><div><b class="zt">De 100 dagen plus club (paars)</b><p>Voorbeeld: Lotte (rugnummer 212) fietst al meer dan 100 dagen op rij en zit dus in de 100 dagen plus club. Zolang haar streak loopt, heeft ze het paarse rugnummer bij al haar ritten.</p></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b><p>Heeft één renner (hier met rugnummer 63) in dezelfde maand de Langste Dag én de Hoogste Berg, dan staan de twee rugnummers naast elkaar voor zijn of haar naam.</p></div></div>`};
+/* Rennersbriefing: elk onderwerp is uitklapbaar, zodat je in één oogopslag de onderwerpen ziet */
+(()=>{const zo=document.querySelector(".zo");if(!zo||zo.dataset.zdt)return;zo.dataset.zdt="1";
+const mk=(sum,kids)=>{const d=document.createElement("details");d.className="zdt";d.appendChild(sum);const b=document.createElement("div");b.className="zdb";kids.forEach(k=>b.appendChild(k));d.appendChild(b);return d};
+const stop=e=>!e||e.classList.contains("zl")||e.classList.contains("mailbox")||(e.classList.contains("yb")&&e.querySelector(":scope>h3.yh"))||(e.dataset&&/^rb-(jury|privacy|vragen)$/.test(e.dataset.bot||""));
+[...zo.querySelectorAll(":scope>.zl")].forEach(z=>{const sum=document.createElement("summary");sum.className="zl";while(z.firstChild)sum.appendChild(z.firstChild);const kids=[];let n=z.nextElementSibling;while(n&&!stop(n)){kids.push(n);n=n.nextElementSibling}const d=mk(sum,kids);z.replaceWith(d)});
+[...zo.querySelectorAll(":scope>.yb")].forEach(y=>{const h=y.querySelector(":scope>h3.yh");if(!h)return;const sum=document.createElement("summary");sum.className="zl";while(h.firstChild)sum.appendChild(h.firstChild);const kids=[...y.children].filter(c=>c!==h);const d=mk(sum,kids);h.remove();y.appendChild(d);y.classList.add("ybz");y.style.marginTop="0"});
+})();
+const RBM=()=>{const el=document.getElementById("rbmaand");if(!el)return;const ym=today().slice(0,7),nm=FDN[ym];if(!nm){el.hidden=true;return}const [y,m]=ym.split("-").map(Number),mn=new Date(y,m-1,1).toLocaleDateString("nl-NL",{month:"long"}),km=new Date(y,m,0).getDate()*25,n=(window.__me&&rugnr(window.__me))||"7";document.getElementById("rbmb").innerHTML=`<div class="fbib fd fd-${ym}"><div class="tp">${BEATLOGO}</div><b style="font-size:${n.length>3?16:22}px">${esc(n)}</b></div>`;document.getElementById("rbmt").innerHTML=`<p class="rbk">${esc(mn)} ${y}</p><b>${esc(nm)}</b><p>Haal in ${esc(mn)} het maandoel van ${km} km en dit rugnummer is van jou, bij al je ritten van de maand.</p>`;el.hidden=false};
+setTimeout(()=>{try{RBM()}catch(e){}},0);const RBIB=()=>{RBM();{const j=document.getElementById("rbjan");if(j)j.textContent=today()>="2027-01-01"?" en De Artifarti in januari":""}const el=document.getElementById("rbib");if(!el)return;const b=(n,c)=>`<div class="fbib ${c}"><div class="tp">${BEATLOGO}</div><b style="font-size:${String(n).length>3?16:22}px">${n}</b></div>`;
+el.innerHTML=`<div class="zr"><span class="fbs">${b(58,"fd")}</span><div><b class="zt">De Grand Kerstballon (finisher december 2026)</b></div></div>${today()>="2027-01-01"?`<div class="zr"><span class="fbs">${b(112,"fd fd-2027-01")}</span><div><b class="zt">De Artifarti (finisher januari 2027)</b></div></div>`:""}<div class="zr"><span class="fbs">${b(87,"yl")}</span><div><b class="zt">De Langste Dag (zeeblauw met meetlint)</b></div></div><div class="zr"><span class="fbs">${b(142,"pk")}</span><div><b class="zt">De Hoogste Berg (rode berg met stippen)</b></div></div><div class="zr"><span class="fbs">${b(212,"cb")}</span><div><b class="zt">De 100 dagen plus club (paars)</b></div></div><div class="zr"><span class="fbs">${b(63,"yl")}${b(63,"pk")}</span><div><b class="zt">Allebei tegelijk</b></div></div>`};
 const bibJ=(n,c,ym)=>{const g=rugnr(n)||n.charAt(0);return `<div class="fbib ${c}${c==="fd"&&ym?" fd-"+ym:""}" title="Rugnummer"><div class="tp">${BEATLOGO}</div><b style="font-size:${g.length>4?15:g.length>3?18:22}px">${esc(g)}</b></div>`};
 /* Beste dag van een maand: k=6 kilometers, k=7 hoogtemeters. Bij gelijke stand wint wie het eerst was. */
 function bestDay(list,ym,k){const m=new Map(),t=today();for(const r of list){if(r[0].slice(0,7)!==ym||r[0]>t)continue;const key=r[1]+"|"+r[0];m.set(key,(m.get(key)||0)+(+r[k]||0))}
