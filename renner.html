@@ -134,7 +134,7 @@ const earnCur=()=>{const d=new Date(todayNL()+"T12:00:00Z");d.setUTCDate(d.getUT
 const EMONTHS=()=>{const a=[];for(let m=EFIRST;m<="2027-12";m=ymAdd(m,1))a.push(m);return a};
 async function earnInfo(tk,bib){
   /* 1. maandrugnummers: direct zodra het maandoel is gehaald (ook in de lopende maand), alleen voor maanden met een ontwerp */
-  const cur=todayNL().slice(0,7),mo=EMONTHS().map(ym=>{let got=false;if(ym<=cur&&FDM[ym]){const [y,m]=ym.split("-").map(Number),need=new Date(y,m,0).getDate()*25;let t=0;RIT.forEach((x,d)=>{if(d.slice(0,7)===ym)t+=x.km});got=Math.round(t*100)/100>=need}return{ym,got}});
+  const cur=todayNL().slice(0,7),mo=EMONTHS().map(ym=>{let got=false,st=false;if(ym<=cur){const [y,m]=ym.split("-").map(Number),need=new Date(y,m,0).getDate()*25;let t=0;RIT.forEach((x,d)=>{if(d.slice(0,7)===ym)t+=x.km});t=Math.round(t*100)/100;st=t>0;got=!!FDM[ym]&&t>=need}return{ym,got,st}});
   /* 2. De Langste Dag en De Hoogste Berg: tellen alleen afgeronde maanden (vanaf de 2e van de volgende maand); hoe vaak je ze had aan het einde van een maand */
   const ms=ymList();let yl=0,pk=0;
   if(ms.length){
@@ -167,9 +167,9 @@ function earnCard(){
   const nr=String(D0.bib),fs=nr.length>4?15:nr.length>3?18:22;
   const bib=k=>'<div class="fbib '+k+'" aria-hidden="true"><div class="tp"><img src="beat-logo-wit.png" width="298" height="72" alt=""></div><b style="font-size:'+fs+'px">'+esc(nr)+'</b></div>';
   const slot=(on,k,label,name,n)=>'<div class="vp'+(on?" on":"")+'"><div class="vs">'+(on?bib(k):"")+(on&&n>1?'<span class="vn" aria-hidden="true">'+n+'×</span>':"")+'</div><div class="vl">'+esc(label)+'</div>'+(on&&(name||n>1)?'<small>'+esc(name)+(name&&n>1?" · ":"")+(n>1?n+" keer behaald":"")+'</small>':"")+'</div>';
-  const mon=y=>EARN.mo.filter(m=>m.ym.startsWith(y+"-")).map(m=>{const mm=+m.ym.slice(5,7);return slot(m.got,"fd fd-"+m.ym,MAANDEN[mm-1],FDN[m.ym]||"Maandrugnummer",1)}).join("");
+  const mon=y=>EARN.mo.filter(m=>m.ym.startsWith(y+"-")).map(m=>{const mm=+m.ym.slice(5,7);return slot(m.got||m.st,m.got?"fd fd-"+m.ym:"",MAANDEN[mm-1],m.got?(FDN[m.ym]||"Maandrugnummer"):"",1)}).join("");
   return '<h2 class="eh">'+(typeof RB_OWN!=="undefined"&&RB_OWN?'Jouw <span style="color:var(--dt)">Rugnummer kluis</span>':'Rugnummer <span style="color:var(--dt)">kluis</span>')+'</h2><div class="vb">'
-   +'<div class="vbh">Maandrugnummers</div><p class="vbe">Haal het maandoel van een maand en het rugnummer van die maand komt in je verzameling.</p>'
+   +'<div class="vbh">Maandrugnummers</div><p class="vbe">Zodra je in een maand kilometers hebt ingeleverd, staat je gewone rugnummer hier. Haal je het maandoel, dan wordt het het speciale rugnummer van die maand.</p>'
    +'<div class="vyh">2026</div><div class="vg">'+mon(2026)+'</div>'
    +'<div class="vyh">2027</div><div class="vg">'+mon(2027)+'</div>'
    +'<div class="vbh" style="margin-top:18px">Speciale rugnummers</div><p class="vbe">Eindig een maand als houder van het record en je verdient het rugnummer. Lukt dat vaker, dan zie je hoe vaak. Haal je een streak van 100 dagen, dan is het paarse rugnummer van de 100 dagen plus club voor altijd van jou.</p>'
