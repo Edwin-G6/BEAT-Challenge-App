@@ -168,7 +168,7 @@ function earnCard(){
   const bib=k=>'<div class="fbib '+k+'" aria-hidden="true"><div class="tp"><img src="beat-logo-wit.png" width="298" height="72" alt=""></div><b style="font-size:'+fs+'px">'+esc(nr)+'</b></div>';
   const slot=(on,k,label,name,n)=>'<div class="vp'+(on?" on":"")+'"><div class="vs">'+(on?bib(k):"")+(on&&n>1?'<span class="vn" aria-hidden="true">'+n+'×</span>':"")+'</div><div class="vl">'+esc(label)+'</div>'+(on&&(name||n>1)?'<small>'+esc(name)+(name&&n>1?" · ":"")+(n>1?n+" keer behaald":"")+'</small>':"")+'</div>';
   const mon=y=>EARN.mo.filter(m=>m.ym.startsWith(y+"-")).map(m=>{const mm=+m.ym.slice(5,7);return slot(m.got,"fd fd-"+m.ym,MAANDEN[mm-1],FDN[m.ym]||"Maandrugnummer",1)}).join("");
-  return '<h2 class="eh">'+(typeof RB_OWN!=="undefined"&&RB_OWN?'Jouw ':'')+'<span style="color:var(--dt)">Rugnummers</span></h2><div class="vb">'
+  return '<h2 class="eh">'+(typeof RB_OWN!=="undefined"&&RB_OWN?'Jouw <span style="color:var(--dt)">Rugnummer kluis</span>':'Rugnummer <span style="color:var(--dt)">kluis</span>')+'</h2><div class="vb">'
    +'<div class="vbh">Maandrugnummers</div><p class="vbe">Haal het maandoel van een maand en het rugnummer van die maand komt in je verzameling.</p>'
    +'<div class="vyh">2026</div><div class="vg">'+mon(2026)+'</div>'
    +'<div class="vyh">2027</div><div class="vg">'+mon(2027)+'</div>'
