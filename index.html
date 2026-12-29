@@ -741,7 +741,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
       <h3>Wat je erop ziet</h3>
       <p>Bovenaan staan de naam, het rugnummer en de voortgang naar het maanddoel. Daaronder zie je het <b>totaal aantal kilometers</b>, het aantal dagen met 25 km of meer en je <b>maximale streak</b>.</p>
       <p>Verder zie je de <b>kilometers per maand</b> van het hele jaar en je <b>totaal per categorie</b>. In de kalender zie je dag voor dag wat je hebt gefietst, en met de pijltjes bladeer je door de maanden.</p>
-      <p>Onderaan staat <b>Jouw Rugnummers</b>: elke maand heeft een eigen plekje, dat vol komt zodra je het maanddoel haalt. De Langste Dag en De Hoogste Berg hebben ook een plekje, met hoe vaak je ze hebt gehaald.</p>
+      <p>Onderaan staat <b>Jouw Rugnummer kluis</b>: elke maand heeft een eigen plekje, dat vol komt zodra je het maanddoel haalt. De Langste Dag en De Hoogste Berg hebben ook een plekje, met hoe vaak je ze hebt gehaald.</p>
     </div>
   </div>
 
@@ -1750,7 +1750,7 @@ async function startSupabase(){
   window.__pageCode=async name=>{const r=await sb.rpc("rider_page_code",{p_name:name});if(r.error)throw r.error;return r.data};
   const openDlg=async(sel)=>{
     const isM=!!(window.__me&&window.__members&&window.__members.has(window.__me));
-    P("p-who").innerHTML=rd?esc(rd.first_name+" "+rd.last_name):"<small>"+esc((u.email||"").toLowerCase())+"</small>";
+    P("p-who").innerHTML=rd?esc(rd.first_name)+' <span style="color:var(--dt)">'+esc(rd.last_name)+"</span>":"<small>"+esc((u.email||"").toLowerCase())+"</small>";
     {const bn=String(rd&&rd.bib||"");P("p-bib").hidden=!bn;const be=P("p-bibn");be.textContent=bn;be.style.fontSize=(bn.length>4?21:bn.length>3?25:30)+"px"}
     P("p-em").textContent=(u.email||"").toLowerCase();P("p-bib").querySelector(".fbib").classList.toggle("nm",!isM);P("p-d1").open=sel==="p-d1";P("p-d2").open=sel==="p-d2";P("p-d1").hidden=sel!=="p-d1";P("p-d2").hidden=sel!=="p-d2";P("p-dh").textContent=sel==="p-d2"?"Bike Messenger":"Privacy";
     P("p-sec").hidden=!myBib;P("p-only").hidden=isBeat();P("p-pmap").classList.toggle("lock",!isBeat());["p-land","p-pc","p-pcs","p-pcd","p-tv"].forEach(i=>P(i).disabled=!isBeat());P("p-msg").textContent="";P("p-msg").style.color="";
@@ -1791,7 +1791,7 @@ async function startSupabase(){
   window.__mountRider=mountRider;
   const loadYou=async()=>{
     const isM=!!(window.__me&&window.__members&&window.__members.has(window.__me));
-    P("p-who").innerHTML=rd?esc(rd.first_name+" "+rd.last_name):"<small>"+esc((u.email||"").toLowerCase())+"</small>";
+    P("p-who").innerHTML=rd?esc(rd.first_name)+' <span style="color:var(--dt)">'+esc(rd.last_name)+"</span>":"<small>"+esc((u.email||"").toLowerCase())+"</small>";
     {const bn=String(rd&&rd.bib||"");P("p-bib").hidden=!bn;const be=P("p-bibn");be.textContent=bn;be.style.fontSize=(bn.length>4?21:bn.length>3?25:30)+"px"}
     P("p-bib").querySelector(".fbib").classList.toggle("nm",!isM);P("y-act").hidden=!myBib;
     if(!myBib){P("y-host").textContent="";return}
