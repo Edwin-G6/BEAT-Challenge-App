@@ -185,7 +185,7 @@ function monthData(ym){
   for(let i=1;i<=n;i++){const d=ym+"-"+String(i).padStart(2,"0"),x=RIT.get(d);days.push({d,km:x?Math.round(x.km*100)/100:0});if(x){tot.out+=x.out;tot.in+=x.in;tot.city+=x.city;tot.el+=x.el;tot.hm+=x.hm}}
   return {...D0,month:ym,days,tot};
 }
-function go(n){if(!READY)return;const t=ymAdd(VIEW,n);if(t<minMonth()||t>D0.month)return;VIEW=t;render(monthData(VIEW));const b=$(n<0?"pm":"nm");if(b&&!b.disabled)b.focus();else{const o=$(n<0?"nm":"pm");if(o)o.focus()}}
+function go(n){if(!READY)return;const t=ymAdd(VIEW,n);if(t<minMonth()||t>D0.month)return;VIEW=t;NAV=true;try{render(monthData(VIEW))}finally{NAV=false}const b=$(n<0?"pm":"nm");if(b&&!b.disabled)b.focus();else{const o=$(n<0?"nm":"pm");if(o)o.focus()}}
 function msg(t){$("app").innerHTML='<div class="card msg">'+esc(t)+'</div>'}
 /* Jaartotalen uit RIT (pas volledig als alle ritten geladen zijn) */
 function yearData(y){
@@ -216,14 +216,16 @@ function chartCard(Y){
   const strip=M.map((m,i)=>'<div class="ya'+(ok[i]?' ok':gl[i]?' no':'')+'" role="img" aria-label="'+MAANDEN[i]+(ok[i]?': maandoel gehaald':gl[i]?': maandoel niet gehaald':': nog niet begonnen')+'"></div>').join("");
   return '<h2 class="ch">Kilometers per maand '+y+'</h2><div class="yc">'+bars+'</div><div class="yas">'+strip+'</div><div class="yl"><span><i class="c1"></i>Road</span><span><i class="c2"></i>Zwift</span><span><i class="c3"></i>Stad</span><span><i class="c4"></i>eBike</span><span><i class="lg"></i>Maandoel</span><span><i class="lo"></i>Gehaald</span></div>'+earnCard();
 }
-function render(d){
+let RDONE=false,NAV=false;
+function render(d){try{return render0(d)}finally{RDONE=true}}
+function render0(d){
   const [y,m]=d.month.split("-").map(Number),today=todayNL();
   const days=d.days,total=days.reduce((s,x)=>s+x.km,0);
   const gone=days.filter(x=>x.d<=today),ok=gone.filter(x=>x.km>=25).length;
   const best=gone.reduce((b,x)=>x.km>b.km?x:b,{km:0,d:""});
   const tgt=days.length*25,tr=Math.round(total*100)/100,done=tr>=tgt,over=Math.round((tr-tgt)*10)/10,rest=Math.round((tgt-tr)*10)/10,pct=Math.min(100,tr/tgt*100);
   const mtx=done?'<span>Maandoel gehaald!</span>'+(over>0?'<b>+'+fmt(over)+' km</b>':''):'<b>'+fmt(total)+' km</b><span>· nog '+fmt(rest)+' km</span>';
-  const mbar='<div class="mbw"><div class="mbh"><span>Maandoel '+MAANDEN[m-1]+'</span><span>'+fmt(tgt)+' km</span></div><div class="mb'+(done?' ok':'')+'" role="progressbar" aria-label="Maandoel '+MAANDEN[m-1]+'" aria-valuemin="0" aria-valuemax="'+tgt+'" aria-valuenow="'+Math.min(tr,tgt)+'" aria-valuetext="'+(done?'Maandoel gehaald'+(over>0?', '+fmt(over)+' km erboven':''):fmt(tr)+' van '+fmt(tgt)+' kilometer, nog '+fmt(rest)+' kilometer')+'"><div class="mbt">'+mtx+'</div><div class="mbf" style="width:'+pct.toFixed(1)+'%"><div class="mbt mbi" aria-hidden="true" style="width:'+(pct>0.5?(10000/pct).toFixed(2):100)+'%">'+mtx+'</div></div></div></div>';
+  const mbar='<div class="mbw"><div class="mbh"><span>Maandoel '+MAANDEN[m-1]+'</span><span>'+fmt(tgt)+' km</span></div><div class="mb'+(done?' ok':'')+'" role="progressbar" aria-label="Maandoel '+MAANDEN[m-1]+'" aria-valuemin="0" aria-valuemax="'+tgt+'" aria-valuenow="'+Math.min(tr,tgt)+'" aria-valuetext="'+(done?'Maandoel gehaald'+(over>0?', '+fmt(over)+' km erboven':''):fmt(tr)+' van '+fmt(tgt)+' kilometer, nog '+fmt(rest)+' kilometer')+'"><div class="mbt">'+mtx+'</div><div class="mbf" style="'+(RDONE&&!NAV?"animation:none;":"")+'width:'+pct.toFixed(1)+'%"><div class="mbt mbi" aria-hidden="true" style="width:'+(pct>0.5?(10000/pct).toFixed(2):100)+'%">'+mtx+'</div></div></div></div>';
   const first=(new Date(y,m-1,1).getDay()+6)%7,isCur=d.month===D0.month,Y=yearData(String(y));
   tile2.y=String(y);tile2.m=MAANDEN[m-1].slice(0,3);
   document.title=d.name+" | BEAT Every Day";
