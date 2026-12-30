@@ -800,7 +800,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
       </div>
       <div class="zc">
         <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Stoppen en verwijderen</h3>
-        <p>Wil je stoppen? Mail dan naar <a href="mailto:edwin@beatcyclingclub.com?subject=Verwijder%20mijn%20gegevens%20BEAT%20Every%20Day">edwin@beatcyclingclub.com</a> met het e-mailadres waarmee je bent aangemeld. We halen je van de startlijst en wissen je persoonsgegevens: je achternaam, je e-mailadres en je inlog. Wat je hebt gereden blijft staan onder je voornaam en rugnummer, zodat de klassementen en de Hall of Fame blijven kloppen.</p>
+        <p>Wil je stoppen? Mail dan naar <a href="mailto:edwin@beatcyclingclub.com?subject=Verwijder%20mijn%20gegevens%20BEAT%20Every%20Day">edwin@beatcyclingclub.com</a> met het e-mailadres waarmee je bent aangemeld. We halen je van de startlijst en wissen je persoonsgegevens: je achternaam, je e-mailadres en je inlog. Wat je hebt gereden blijft staan onder je voornaam en rugnummer, zodat de klassementen en de Hall of Fame blijven kloppen. Alles over je gegevens staat in de <a href="privacy.html">privacyverklaring</a>.</p>
       </div>
     </div>
   </div>
@@ -839,6 +839,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
         <label class="pck"><input type="checkbox" id="p-pub"><span>Mijn rennerskaart is zichtbaar voor andere renners</span></label>
         <div class="en">Ingelogde renners kunnen dan je volledige naam en je dagtotalen van de lopende maand zien. Zet je dit uit, dan zien anderen alleen een melding. Jij kunt je kaart dan zelf nog wel openen.</div>
         <div class="pst" id="p-state" hidden></div>
+        <div class="en">Lees de volledige <a href="privacy.html">privacyverklaring</a>.</div>
       </div></details>
       <details class="pm" id="p-d2"><summary>Bike Messenger</summary><div class="pmb">
         <div class="pmap" id="p-pmap"><div class="only" id="p-only" hidden>De Bike Messenger is alleen voor BEAT-leden. Je kunt je postcode pas invullen als je BEAT-lid bent.</div>
@@ -1667,7 +1668,7 @@ async function startSupabase(){
   };
   const loginForm=(msg,mode)=>{
     const su=mode==="signup",pid=su?"signup-start":"login";
-    show(botHtml(pid)+'<form id="gf"><input id="gm" type="email" required autocomplete="email" placeholder="jouw@e-mailadres.nl" aria-label="E-mailadres"><div id="gcap"></div><button id="gb">Stuur code</button></form><div class="gx" id="gx2">'+(typeof msg==="string"?gx(msg):"")+'</div><p class="gsw">'+(su?'Ben je al renner? <a href="#" id="gsw">Log hier in</a>':'Nog geen renner? <a href="#" id="gsw">Klik hier</a>')+'</p>',true);
+    show(botHtml(pid)+'<form id="gf"><input id="gm" type="email" required autocomplete="email" placeholder="jouw@e-mailadres.nl" aria-label="E-mailadres"><div id="gcap"></div><button id="gb">Stuur code</button></form><div class="gx" id="gx2">'+(typeof msg==="string"?gx(msg):"")+'</div><p class="gsw">'+(su?'Ben je al renner? <a href="#" id="gsw">Log hier in</a>':'Nog geen renner? <a href="#" id="gsw">Klik hier</a>')+'</p><p class="gsw"><a href="privacy.html">Privacyverklaring</a></p>',true);
     document.getElementById("gsw").onclick=e=>{e.preventDefault();loginForm(undefined,su?"login":"signup")};
     initCap(document.getElementById("gb"),document.getElementById("gx2"));
     document.getElementById("gf").onsubmit=async ev=>{
