@@ -258,6 +258,7 @@ dialog::backdrop{background:rgba(10,30,34,.55)}
   .ba button{flex:1}
 }
 
+#updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:999px;background:#0e1b2c;color:#fff;border:1px solid rgba(255,255,255,.18);font:800 14px/1.2 Outfit,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)}#updbar button{background:#4fbdb7;color:#0b1517;border:0;border-radius:999px;min-height:40px;padding:0 16px;font:inherit;cursor:pointer}
 .stg{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;background:#f59e0b;color:#1a1a1a;font:800 12px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 
 .feed .hb{width:.8em;height:.8em;vertical-align:-.05em;margin-left:2px}.feed .hb0{opacity:.4}.feed .hb1{stroke-dasharray:none;stroke-dashoffset:0;animation:none}@keyframes hbt{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.feed .hb1{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
@@ -1407,6 +1408,34 @@ try{if(/[?&]admin(=|&|$)/.test(location.search))document.documentElement.classLi
 /* Plausible-gebeurtenissen. Er gaan nooit namen, rugnummers of zoektermen mee. */
 const track=(n,pr)=>{try{if(window.plausible)window.plausible(n,pr?{props:pr}:undefined)}catch(e){}};
 try{if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}catch(e){}
+/* Nieuwe versie: bij het openen en bij terugkeer naar de app kijken of de pagina op de server is veranderd.
+   Is de renner nergens mee bezig, dan ververst de app zelf; anders verschijnt een balkje met een knop. */
+(()=>{try{
+  const own=[...document.querySelectorAll("style,script:not([src])")].map(x=>x.textContent);
+  let base=null,last=0,busy=false,dirty=false;
+  const mark=()=>{dirty=true};addEventListener("input",mark,true);addEventListener("change",mark,true);
+  const open=()=>!!document.querySelector("dialog[open],#rid:not([hidden]),#bibpop:not([hidden])");
+  const hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+"."+h};
+  const go=h=>{try{sessionStorage.setItem("bedUpd",h)}catch(e){return bar(h)}location.reload()};
+  const bar=h=>{if($("updbar"))return;const d=document.createElement("div");d.id="updbar";d.setAttribute("role","status");d.innerHTML='<span>Er is een nieuwe versie</span><button type="button">Vernieuwen</button>';d.querySelector("button").onclick=()=>{try{sessionStorage.setItem("bedUpd",h)}catch(e){}location.reload()};document.body.appendChild(d)};
+  const check=async auto=>{
+    if(busy||document.visibilityState!=="visible"||Date.now()-last<30000)return;
+    busy=true;last=Date.now();const t0=last;
+    try{
+      const r=await fetch("index.html?vc",{cache:"no-cache"});if(!r.ok||r.redirected)return;
+      const t=await r.text();if(!t.includes("BETA versie"))return;
+      const nw=base===null?!own.every(x=>t.includes(x)):t!==base;
+      if(!nw){base=t;return}
+      const h=hash(t);let tried=null;try{tried=sessionStorage.getItem("bedUpd")}catch(e){}
+      if(tried===h){base=t;return}
+      if(auto&&!dirty&&!open()&&document.visibilityState==="visible"&&Date.now()-t0<4000)go(h);else bar(h);
+    }catch(e){}finally{busy=false}
+  };
+  addEventListener("load",()=>check(true));
+  document.addEventListener("visibilitychange",()=>check(true));
+  addEventListener("pageshow",e=>{if(e.persisted)check(true)});
+  setInterval(()=>check(false),900000);
+}catch(e){}})();
 /* Kleurstand (donker of licht) tellen: één keer per tabblad, alleen een telling in Plausible, niet te herleiden naar personen */
 try{if(!sessionStorage.getItem("bedKs")){sessionStorage.setItem("bedKs","1");const th=document.documentElement.getAttribute("data-theme"),dk=th==="dark"||(th!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);setTimeout(()=>track("Kleurstand",{stand:dk?"donker":"licht"}),1500)}}catch(e){}
 let _sq=false;
