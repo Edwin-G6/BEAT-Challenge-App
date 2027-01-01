@@ -1909,7 +1909,7 @@ async function startSupabase(){
     const kg=v=>(Math.round(v*10)/10).toLocaleString("nl-NL"),dg=d=>new Date(d.length>10?d:d+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long",timeZone:"Europe/Amsterdam"});
     /* Eén formulier voor een rit van Wahoo: in de lijst bij You en via "Rit aanpassen" in de feed */
     const velden=x=>'<label>Soort<select>'+Object.keys(SRT).map(k=>'<option value="'+k+'"'+(k===x.soort?" selected":"")+'>'+SRT[k]+'</option>').join("")+'</select></label><label>Naam van de rit<input type="text" data-f="naam" maxlength="80" value="'+esc(x.naam||"")+'"></label><label class="whc"><input type="checkbox"'+(x.feed?" checked":"")+'><span>In de BEATS Feed</span></label><div class="wha"><button type="button" data-w="op">Opslaan</button><button type="button" class="rood" data-w="weg">Rit verwijderen</button></div>';
-    const lijst=L=>L.map(x=>'<details data-id="'+esc(x.id)+'"><summary>'+kg(+x.km)+' km <span>· '+esc(dg(x.date))+' · '+SRT[x.soort]+(x.naam?' · '+esc(x.naam):'')+'</span></summary>'+velden(x)+'</details>').join("")+'<p class="whm">Aanpassen kan tot en met de 1e van de volgende maand. Kilometers en hoogtemeters komen van Wahoo en liggen vast. Kloppen ze niet, verwijder de rit dan en voer hem zelf in bij Rit invoeren. Ontbreekt er een stuk, vul dat daar dan als extra rit aan.</p>';
+    const lijst=L=>L.map(x=>'<details data-id="'+esc(x.id)+'"><summary>'+kg(+x.km)+' km <span>· '+esc(dg(x.date))+' · '+SRT[x.soort]+(x.naam?' · '+esc(x.naam):'')+'</span></summary>'+velden(x)+'</details>').join("")+'<p class="whm">Aanpassen kan tot en met de 1e van de volgende maand.</p>';
     const opslaan=na=>{C.querySelectorAll("[data-w=op]").forEach(b=>b.onclick=async()=>{const d=b.closest("[data-id]"),f=k=>d.querySelector("[data-f="+k+"]").value;
       b.disabled=true;const r=await sb.rpc("wahoo_rit_aanpassen",{p_id:d.dataset.id,p_soort:d.querySelector("select").value,p_naam:f("naam"),p_feed:d.querySelector("input[type=checkbox]").checked});if(r.error){zeg("Opslaan is niet gelukt. Probeer het later opnieuw.");b.disabled=false;return}
       if(na){na();return}try{await haal();teken()}catch(e){}zeg("De rit is aangepast.",true)});
@@ -1946,7 +1946,7 @@ async function startSupabase(){
     P("wh-x").onclick=()=>D.close();
     /* Vanuit de feed: alleen deze ene rit */
     window.__wahooRit=async id=>{zeg("");try{await haal()}catch(e){return}const x=(M.ritten||[]).find(q=>q.id===id);P("wh-x").hidden=false;
-      C.innerHTML=x?'<p class="wht">Rit aanpassen</p><p>'+esc(dg(x.date))+' · <b>'+kg(+x.km)+' km</b> · <b>'+x.hm+' hm</b></p><div class="whe1" data-id="'+esc(x.id)+'">'+velden(x)+'</div><p class="whm">Kilometers en hoogtemeters komen van Wahoo en liggen vast. Kloppen ze niet, verwijder de rit dan en voer hem zelf in bij Rit invoeren. Ontbreekt er een stuk, vul dat daar dan als extra rit aan.</p>':'<p>Deze rit kan niet meer worden aangepast.</p>';
+      C.innerHTML=x?'<p class="wht">Rit aanpassen</p><p>'+esc(dg(x.date))+' · <b>'+kg(+x.km)+' km</b> · <b>'+x.hm+' hm</b></p><div class="whe1" data-id="'+esc(x.id)+'">'+velden(x)+'</div>':'<p>Deze rit kan niet meer worden aangepast.</p>';
       if(x)opslaan(()=>D.close());if(!D.open)D.showModal()};
     document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wr]");if(b)window.__wahooRit(b.dataset.wr)});
     if(document.body.dataset.view==="feed"&&window.renderFeed)renderFeed();
