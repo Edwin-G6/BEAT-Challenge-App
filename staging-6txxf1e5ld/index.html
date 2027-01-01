@@ -259,6 +259,7 @@ dialog::backdrop{background:rgba(10,30,34,.55)}
 }
 
 #updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:999px;background:#0e1b2c;color:#fff;border:1px solid rgba(255,255,255,.18);font:800 14px/1.2 Outfit,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)}#updbar button{background:#4fbdb7;color:#0b1517;border:0;border-radius:999px;min-height:40px;padding:0 16px;font:inherit;cursor:pointer}
+.ftop{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:44;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#2a7a74;color:#fff;font:800 15px/1 Outfit,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}.ftop[hidden]{display:none}.ftop:focus-visible{outline:3px solid var(--tq);outline-offset:3px}body:not([data-view=feed]) .ftop{display:none}body:has(.stg) .ftop{margin-bottom:44px}.feed .fc.fhl{border-radius:20px;animation:fhl 4s ease-out both}@keyframes fhl{0%,70%{box-shadow:0 0 0 4px #4fbdb7,0 10px 30px rgba(42,122,116,.35)}100%{box-shadow:0 0 0 0 rgba(79,189,183,0)}}
 .stg{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;background:#f59e0b;color:#1a1a1a;font:800 12px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 
 .feed .hb{width:.8em;height:.8em;vertical-align:-.05em;margin-left:2px}.feed .hb0{opacity:.4}.feed .hb1{stroke-dasharray:none;stroke-dashoffset:0;animation:none}@keyframes hbt{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.feed .hb1{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
@@ -412,7 +413,7 @@ th[data-k]:hover,th[data-b]:hover{color:var(--dt)}
   .tabbar .ti[aria-pressed=true]{color:var(--dt)}
   .tabbar .fab{justify-self:center;width:60px;height:60px;min-height:60px;border-radius:50%;padding:0;transform:translateY(-18px);background:var(--dt);color:#fff;border:4px solid var(--card);box-shadow:0 8px 20px rgba(42,122,116,.4);display:grid;place-items:center}
   .main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  .stg{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .stg,.ftop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 .gc.hb .gl{display:none}
 .gc p.gsw{margin:14px 0 0;font-size:14px;color:var(--sl)}
@@ -696,6 +697,7 @@ w.innerHTML=x+'<div class="scn">'+sc+'</div><div class="sd"></div><div class="sc
 if(!(st&&q))document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Amsterdam"})<EIND)return;h.querySelectorAll(".snw,.s27sp,.s27sr").forEach(function(e){e.remove()});h.classList.remove("xmas");h.removeAttribute("data-s27")})})();</script>
   <div id="feedl"></div>
   <button class="fm" id="feedmore" hidden>Toon eerdere BEATS</button>
+  <button type="button" class="ftop" id="feedtop" hidden><span aria-hidden="true">↑</span>Naar de laatste update</button>
 </div>
 <div class="zo">
   <section class="card tb"><h1>Rennersbriefing: de <em>BEAT Every Day</em></h1><p class="sub" style="margin:6px 0 0">Alles wat je wilt weten over de uitdaging, rugnummers en de rest!</p></section>
@@ -967,7 +969,7 @@ function init(keep){
   $("meta").textContent=`${dl(days[0])} t/m ${dl(days[days.length-1])} · ${new Set(rows.map(r=>r[1])).size} renners · ${nl(rows.length)} ritten`;
   render();
 }
-let feedN=15;const FEEDSTART="2026-11-01";/* oude berichten van de avatars zijn weg; nieuwe automatische berichten (record, reeks) komen vanaf deze datum weer */const EVNEW="2026-12-26";
+let feedN=15,FHL="",FNEW=null;const FEEDSTART="2026-11-01";/* oude berichten van de avatars zijn weg; nieuwe automatische berichten (record, reeks) komen vanaf deze datum weer */const EVNEW="2026-12-26";
 const BEATS={m:new Map(),t:0,ok:false,busy:false};
 const FIST="👊";
 async function beatsLoad(force){if(!window.__beatLoad)return;if(!force&&BEATS.busy)return;if(!force&&Date.now()-BEATS.t<20000)return;BEATS.busy=true;
@@ -1287,7 +1289,7 @@ function renderFeed(){
     const lb=`<div class="g7l">${ds.map((d,i)=>`<span class="${i===6?"td":""}">${wl(d)}</span>`).join("")}</div>`,G=G7M==="hm"?"hm":"km",gb=(m,t)=>`<button type="button" class="g7b${G===m?" on":""}" data-m="${m}" aria-pressed="${G===m}"><i></i>${t}</button>`;
     const cg=`<div class="fcg" data-m="${G}"><div class="g7h"><small class="g7t" data-w="Laatste 7 dagen">Laatste 7 dagen</small><div class="g7sw" role="group" aria-label="Grafiek tonen in">${gb("km","KM")}${gb("hm","HM")}</div></div><div class="g7v g7vk" role="img" aria-label="Kilometers van de laatste 7 dagen: ${fn(wk)} km in totaal, gemiddeld ${fn(av)} km per dag, op ${act} van de 7 dagen gereden">${g7(vs,25,"km",v=>v>=100?"k3":v>=50?"k2":"k1","Doel: 25 km per dag")}${lb}<div class="g7s"><span><b>${nl(Math.round(av))}</b> km/dag</span><span><b>${act}/7</b> actief</span><span><b>${nl(Math.round(wk))}</b> totaal</span></div></div><div class="g7v g7vh" role="img" aria-label="Hoogtemeters van de laatste 7 dagen: ${fn(wkh)} hm in totaal, gemiddeld ${fn(avh)} hm per dag, op ${acth} van de 7 dagen geklommen">${g7(vh,1000,"hm",v=>v>=1000?"k4":v>=500?"k2":"k1","",false)}${lb}<div class="g7s"><span><b>${nl(Math.round(avh))}</b> hm/dag</span><span><b>${acth}/7</b> met hm</span><span><b>${nl(Math.round(wkh))}</b> totaal</span></div></div>${fmb}</div>`;
     const fk0=r[1]+"|"+r[0],fm1=FIN.get(fk0)&&lastT.get(fk0)===r[10]?FIN.get(fk0):"";
-    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch">${JB(r)}<div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>');
+    return `<article class="fc t${r[6]>=100?3:r[6]>=50?2:1}${r[9]===FHL?" fhl":""}" data-rid="${esc(r[9])}">${fm1?`<div class="fcf"><span class="fin">FINISHER ${(([m,d])=>esc(m)+(d?' <span style="white-space:nowrap">- DAG '+esc(d)+" 🔥</span>":" 🔥"))(fm1.toUpperCase().split(" - DAG "))}</span></div>`:""}<div class="fcw"><div class="fcl"><div class="fch">${JB(r)}<div><div><span class="fcn">${esc(r[1])}</span></div><div class="fcl2"><button type="button" class="rl flk" data-nm="${esc(r[1])}">Naar rennerskaart</button></div><div class="fct">${fDate(r[0])}</div></div></div>${r[11]?`<div class="fcr">${esc(r[11])}</div>`:''}<div class="fcc">${ch}</div><div class="fcd">Dagtotaal ${fn(tot)} km · Maandtotaal ${fn(mtot)} km</div></div>${cg}</div><div class="btr">${(()=>{const fk=r[1]+"|"+r[0],fm=FIN.get(fk)&&lastT.get(fk)===r[10]?fm0(fk):"";return (cc?beatRow("cc|"+r[1]+"|"+r[0]+"|"+r[10]):vv?beatRow("vv|"+r[1]+"|"+r[0]):fm?beatRow("fin|"+r[1]+"|"+r[0].slice(0,7)):"")})()}</div></article>`}).join(""):'<section class="card"><div class="fz">Nog geen BEATS. Voeg een rit toe en jij staat bovenaan!</div></section>');
   $("feedmore").hidden=F.items.length<=feedN;
 }
 let syncOn=false;
@@ -1576,7 +1578,18 @@ function cheer(){try{let i=-1;try{i=(parseInt(localStorage.getItem("bedCheer"),1
   if(!(i>=0))i=Math.floor(Math.random()*CHEER.length);try{localStorage.setItem("bedCheer",String(i))}catch(e){}
   const c=CHEER[i];if(!window.__botCard||!$("cdlg").showModal)return;
   $("cbot").innerHTML=window.__botCard(c[0],c[1],"Lekker gewerkt. Op naar de volgende rit!");$("cdlg").showModal();$("chi").focus()}catch(e){}}
-$("chi").onclick=()=>$("cdlg").close();$("cdlg").addEventListener("close",()=>setView("feed"));
+$("chi").onclick=()=>$("cdlg").close();$("cdlg").addEventListener("close",()=>{setView("feed");feedNew()});
+/* Na het inleveren: een rit van vandaag of gisteren staat bovenaan, een oudere rit staat bij zijn eigen dag. De feed gaat naar die plek, zodat je ziet dat het is gelukt. */
+const feedSm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function feedNew(){const n=FNEW;FNEW=null;if(!n)return;
+  if(!n.feed||n.date>=yest()){window.scrollTo(0,0);return}
+  const i=feedItems().items.findIndex(o=>o.k==="ride"&&o.r[9]===n.id);if(i<0)return;
+  if(i>=feedN-2)feedN=i+3;FHL=n.id;renderFeed();
+  requestAnimationFrame(()=>{const a=[...document.querySelectorAll("#feedl article")].find(x=>x.dataset.rid===n.id);if(!a)return;const sd=document.querySelector(".side"),b=sd.getBoundingClientRect(),h=b.width>=innerWidth-2?b.height:0;window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-h-16),behavior:"auto"})});
+  setTimeout(()=>{FHL=""},5000)}
+/* Knop om vanaf een plek verderop in de feed in één keer terug te gaan naar boven */
+{let q=false;const ft=()=>{q=false;$("feedtop").hidden=scrollY<innerHeight};addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(ft)}},{passive:true});
+  $("feedtop").onclick=()=>{track("Naar laatste update");window.scrollTo({top:0,behavior:scrollY>innerHeight*6?"auto":feedSm()})}}
 async function saveEntry(){
   const name=$("e-name").value,date=$("e-date").value,m=$("e-msg");m.style.color="#b8402f";
   const v={};for(const k of ["out","in","city","el","hm"])v[k]=num("e-"+k);
@@ -1596,7 +1609,7 @@ async function saveEntry(){
   $("e-save").disabled=false;
   ENT=ENT.filter(r=>r[9]!==id).concat([entRow(doc,id)]);
   track("Rit opgeslagen",{dag:date===today()?"vandaag":date===yest()?"gisteren":"eerder"});
-  $("dlg").close();init(sel);cheer();
+  FNEW={id,date,feed:doc.feed};$("dlg").close();init(sel);cheer();if(!$("cdlg").open){setView("feed");feedNew()}
   $("msg").textContent=`Rit opgeslagen: ${name}, ${date}`+(DB?"":" (alleen in deze sessie)");
   setTimeout(()=>{$("msg").textContent=""},6000);
 }
