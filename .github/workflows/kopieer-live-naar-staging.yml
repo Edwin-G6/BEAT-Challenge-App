@@ -1,6 +1,7 @@
 # Kopieert elke nacht de ritgegevens (tabellen days en entries) van de LIVE database
 # naar de STAGING database, zodat testen op ongeveer dezelfde data gebeurt.
 # Renners, accounts en e-mailadressen worden NIET gekopieerd.
+# Testritten op staging worden vervangen, behalve ritten met een herkomst (kolom bron): die blijven staan.
 # Handmatig starten kan ook: tabblad Actions, "Kopieer live naar staging", Run workflow.
 #
 # Benodigde secrets (GitHub, Settings > Secrets and variables > Actions):
@@ -53,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > laad.sql <<'SQL'
-          truncate public.entries;
+          delete from public.entries where bron is null;
           truncate public.days;
           \copy public.days (day, rows, ts) from 'days.csv' csv
           \copy public.entries (id, date, name, km_out, km_in, km_city, km_el, hm, ts) from 'entries.csv' csv
